@@ -1,0 +1,2005 @@
+/* tokens.css */
+/* Tokens: every colour, font, size, space, line and timing the site uses.
+   A redesign starts here. Other files use only these, plus a block's own
+   named dimensions declared at the top of that block (docs/css.md).
+   Fluid sizes follow a Utopia-style clamp() scale between 360 and 1240px. */
+
+:root {
+  /* Colour: white ground, near-black ink, riso pink only on underlines, markers, rules and the booking dot. */
+  --paper: #ffffff;
+  --ink: #141414;
+  --pencil: #5e5e5e;
+  --rule: #e8e8e8;
+  --wash: #f6f6f6;
+  --accent: #ee2f7c;
+  --scrim: rgb(20 20 20 / 0.32); /* ink dimming the page behind the phone menu */
+  --scrim-deep: rgb(20 20 20 / 0.96); /* ink all but hiding the page behind a photo opened large */
+  --edge-hairline: rgb(20 20 20 / 0.04); /* the line where text runs under the header or the bottom bar */
+  --edge-shadow: rgb(20 20 20 / 0.12); /* the faint shadow those edges cast on the text */
+  --edge-fade: rgb(255 255 255 / 0.8); /* paper, where text fades out under those edges on articles */
+  --graphite: #2b2b2b; /* the footer, docked under every page */
+  --graphite-shade: #1f1f1f; /* the footer's top, in the page's shade; the "Say hello" tab starts in it too, so they meet without a seam */
+  --graphite-lift: #3d3d3d; /* the tab's lit bottom edge, pulled out from under the page */
+  --on-graphite: #f2f2f2; /* links on the footer */
+  --on-graphite-quiet: #a3a3a3; /* the footer's quiet line */
+
+  /* Type families */
+  --font-display: 'Newsreader', Georgia, serif;
+  --font-text: 'Hanken Grotesk', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+
+  /* Type sizes: eight steps and nothing in between. */
+  --step--2: 0.75rem; /* caps labels, language tags, the language switch */
+  --step--1: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem); /* captions, dates, footer, quiet links */
+  --step-0: clamp(1rem, 0.96rem + 0.18vw, 1.125rem); /* body text, small headings, button labels */
+  --step-1: clamp(1.25rem, 1.18rem + 0.3vw, 1.5rem); /* leads, list titles */
+  --step-2: clamp(1.5rem, 1.44rem + 0.27vw, 1.6875rem); /* the landing pitch, "How I work", pull quotes */
+  --step-3: clamp(1.75rem, 1.6rem + 0.7vw, 2.25rem); /* section headings */
+  --step-4: clamp(2.75rem, 2.4rem + 1.6vw, 4rem); /* page titles, the landing hello and closing line */
+  --step-5: clamp(3.25rem, 2.8rem + 2.2vw, 4.75rem); /* titles of plain pages */
+
+  /* Weight, tracking, leading */
+  --weight-regular: 400;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --tracking-display: -0.025em; /* large display type */
+  --tracking-tight: -0.015em; /* headings, the wordmark */
+  --tracking-caps: 0.1em; /* every all-caps label */
+  --leading-tight: 1.1; /* display type */
+  --leading-snug: 1.3; /* short lines: list titles, labels, buttons */
+  --leading-relaxed: 1.45; /* leads, captions, the pitch */
+  --leading-body: 1.65; /* running text */
+
+  /* Space: one scale. Tight steps join things that belong together, wide steps part groups. */
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-s: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
+  --space-m: clamp(1.5rem, 1.4rem + 0.4vw, 1.75rem);
+  --space-l: clamp(2.5rem, 2.2rem + 1.2vw, 3.5rem);
+  --space-xl: clamp(3.25rem, 2.8rem + 2vw, 5rem);
+  --space-2xl: clamp(4rem, 3.44rem + 2.29vw, 5.5rem); /* the landing's later sections: 64px phone, 88px desktop */
+  --gutter: clamp(1.5rem, 1rem + 2.5vw, 3rem); /* page edge on small screens */
+
+  /* Widths: one page edge and one reading column, shared by every page. */
+  --container: 75rem; /* 1200px: wide figures, lists, the landing */
+  --measure: 42.5rem; /* 680px: running text */
+  --measure-wide: 56rem; /* titles, which may run past the column */
+  --sidebar: minmax(0, 1fr); /* what is left beside the column, e.g. the ingredients */
+
+  /* Lines and corners */
+  --line-thin: 1px; /* rules between rows, the header edge */
+  --line: 1.5px; /* underlines, outlined boxes */
+  --line-bold: 2px; /* left borders, the current language, focus rings */
+  --radius-s: 4px; /* every button, photo and focus ring */
+  --radius-pill: 999px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1); /* the iOS sheet curve, for the phone menu sheet */
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1); /* a hand drawing: the marker circle speeds up, then slows */
+  --duration-s: 120ms;
+  --duration-m: 200ms;
+  --duration-l: 260ms; /* the language switch thumb, the Menu button and bottom bar leaving, the menu sheet closing */
+  --duration-xl: 400ms; /* the menu sheet opening; 1.4 times it, the Menu button and bottom bar arriving; each marker underline stroke */
+  --duration-hand: 900ms; /* the marker circle round the hello's "together", one pen stroke */
+
+  /* Breakpoint, for reference: media queries cannot read custom properties, so it is written out as 64rem. */
+  --desktop: 64rem;
+
+  /* The sticky header's height, which anchors and sticky elements clear. */
+  --header-clearance: 5rem;
+}
+:root {
+  --pen-line: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%204%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20fill%3D%22%23ee2f7c%22%20d%3D%22M1%201.625L3.45%201.581L5.9%201.506L8.35%201.41L10.8%201.306L13.25%201.203L15.7%201.112L18.15%201.041L20.6%201.001L23.05%200.981L25.5%200.96L27.95%200.94L30.4%200.921L32.85%200.903L35.3%200.886L37.75%200.872L40.2%200.86L42.65%200.852L45.1%200.846L47.55%200.845L50%200.846L52.45%200.852L54.9%200.861L57.35%200.874L59.8%200.89L62.25%200.909L64.7%200.931L67.15%200.955L69.6%200.981L72.05%201.017L74.5%201.069L76.95%201.134L79.4%201.208L81.85%201.287L84.3%201.37L86.75%201.454L89.2%201.535L91.65%201.611L94.1%201.679L96.55%201.735L99%201.775L99%202.825L96.55%202.803L94.1%202.797L91.65%202.803L89.2%202.819L86.75%202.841L84.3%202.867L81.85%202.894L79.4%202.921L76.95%202.944L74.5%202.961L72.05%202.969L69.6%202.963L67.15%202.951L64.7%202.94L62.25%202.931L59.8%202.924L57.35%202.918L54.9%202.912L52.45%202.908L50%202.903L47.55%202.9L45.1%202.897L42.65%202.895L40.2%202.894L37.75%202.894L35.3%202.895L32.85%202.898L30.4%202.903L27.95%202.91L25.5%202.92L23.05%202.932L20.6%202.947L18.15%202.946L15.7%202.916L13.25%202.867L10.8%202.808L8.35%202.749L5.9%202.7L3.45%202.671L1%202.675Z%22%2F%3E%3C%2Fsvg%3E");
+}
+
+/* base.css */
+/* Base: the reset, and what plain elements look like before any class. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+* {
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent; /* no blue flash on tap in mobile Safari; controls show their own :active state */
+  scroll-padding-top: var(--header-clearance);
+}
+
+/* A column, so the footer docks to the bottom of a short page (main grows, composition.css). */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-size: var(--step-0);
+  line-height: var(--leading-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+video,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+  text-wrap: balance;
+}
+h1 {
+  font-size: var(--step-5);
+  letter-spacing: var(--tracking-display);
+}
+h2 {
+  font-size: var(--step-3);
+}
+h3 {
+  font-size: var(--step-1);
+}
+p,
+li {
+  text-wrap: pretty;
+}
+em {
+  font-style: italic;
+}
+
+/* Links are underlined by hand: a pink pen line, thin where it lands and
+   lifts (src/_includes/marks.js draws it as --pen-line), one under each line
+   a link wraps onto. --pen is its full width; a link that shows no line sets
+   it to 0, and hover presses twice as hard (--press), at once: links never
+   animate, only the landing's two marks draw in. A part of a link can
+   carry the line instead, as .pen (home.css, article.css). */
+@property --pen {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@property --press {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 1;
+}
+a {
+  --pen: var(--line);
+
+  color: inherit;
+  text-decoration: none;
+}
+a:has(img) {
+  --pen: 0px; /* a linked picture is not underlined */
+}
+a,
+.pen {
+  --pen-overhang: 1px; /* the hand runs a touch past the word at each end */
+
+  margin-inline: calc(-1 * var(--pen-overhang)); /* room for it, the text stays put */
+  padding-inline: var(--pen-overhang);
+  background: var(--pen-line) calc(-1 * var(--pen-overhang)) 100% / calc(100% + 2 * var(--pen-overhang))
+    calc(2 * var(--pen) * var(--press)) no-repeat;
+  background-origin: content-box; /* under the glyphs' descent, where an underline sits, padding or not */
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+a:focus-visible {
+  outline: var(--line-bold) solid var(--accent);
+  outline-offset: var(--line-bold);
+  border-radius: var(--radius-s);
+}
+@media (hover: hover) and (pointer: fine) {
+  a:hover {
+    --press: 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0ms !important;
+  }
+}
+
+/* composition.css */
+/* Composition: layout primitives that know nothing about what they hold.
+   .wrapper  the page edge every section aligns to
+   .measure  keeps its children to the reading column; .wide breaks out
+   .flow     spaces its children one step apart; a child sets --flow-space to differ */
+
+.wrapper {
+  width: min(100% - 2 * var(--gutter), var(--container));
+  margin-inline: auto;
+}
+
+main {
+  flex: 1 0 auto; /* takes the room a short page leaves, so the footer docks to the bottom */
+  padding-top: var(--space-xl); /* a clear breath under the sticky header */
+}
+main > * + * {
+  margin-top: var(--space-xl);
+}
+
+.measure > * {
+  max-width: var(--measure);
+}
+.measure > .wide {
+  max-width: none;
+}
+
+/* --flow-space is read by the child itself and never inherited, so a setting
+   on one element cannot leak into the flow of what it contains. */
+@property --flow-space {
+  syntax: '*';
+  inherits: false;
+}
+.flow > * + * {
+  margin-top: var(--flow-space, var(--space-s));
+}
+
+/* utilities.css */
+/* Utilities: one job each, usable on any element. */
+
+/* All-caps labels, in two sizes only.
+   .label  names a section of a page (Writing, Partners)
+   .tag    names a box inside running text (Prompt, Pozor) or a footer group */
+.label,
+.tag {
+  font-family: var(--font-text);
+  font-size: var(--step-0);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  line-height: var(--leading-snug);
+}
+.tag {
+  font-size: var(--step--2);
+  color: var(--pencil);
+}
+
+/* A link that leads somewhere next, set apart from links in running text. */
+.link {
+  font-weight: var(--weight-semibold);
+}
+
+/* Read by screen readers, never shown. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* blocks/site-chrome.css */
+/* Site chrome: the sticky header and the footer on every page. The domain
+   always leads home and the language switch stays in reach. */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--paper);
+}
+.site-header .wrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-block: var(--space-s);
+}
+.wordmark {
+  font-size: var(--step-0);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-tight);
+  --pen: 0px;
+}
+/* Language switch. Phones: a track whose white thumb slides to the picked
+   language before the page changes. Desktop: two quiet letters. */
+.lang-switch {
+  --switch-cell-width: 2.875rem;
+  --switch-cell-height: 2.125rem; /* with the track's padding, a 40px tap target */
+  --switch-inset: 3px;
+  --thumb-shadow:
+    0 1px 3px rgb(20 20 20 / 0.14), 0 0 0 0.5px rgb(20 20 20 / 0.06); /* a soft ink shadow lifts the thumb off the track */
+
+  position: relative;
+  display: flex;
+  padding: var(--switch-inset);
+  background: var(--wash);
+  border-radius: var(--radius-pill);
+  font-size: var(--step--1);
+  letter-spacing: var(--tracking-caps);
+}
+.lang-thumb {
+  position: absolute;
+  inset-block: var(--switch-inset);
+  left: var(--switch-inset);
+  width: var(--switch-cell-width);
+  border-radius: var(--radius-pill);
+  background: var(--paper);
+  box-shadow: var(--thumb-shadow);
+  transition: transform var(--duration-l) var(--ease-out);
+}
+.lang-switch[data-current='cs'] .lang-thumb {
+  transform: translateX(100%);
+}
+.lang-switch [data-code] {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--switch-cell-width);
+  height: var(--switch-cell-height);
+  color: var(--pencil);
+  margin-inline: 0; /* a fixed cell: no room for the pen line's overhang (base.css) */
+  padding-inline: 0;
+  font-weight: var(--weight-semibold);
+  --pen: 0px;
+  transition: color var(--duration-m) var(--ease-out);
+}
+.lang-switch[data-current='en'] [data-code='en'],
+.lang-switch[data-current='cs'] [data-code='cs'] {
+  color: var(--ink);
+  font-weight: var(--weight-bold);
+}
+@media (min-width: 64rem) {
+  .lang-switch {
+    gap: var(--space-xs);
+    padding: 0;
+    background: none;
+    font-size: var(--step--2);
+  }
+  .lang-thumb {
+    display: none;
+  }
+  .lang-switch [data-code] {
+    display: inline;
+    width: auto;
+    height: auto;
+  }
+  .lang-switch[data-current='en'] [data-code='en'],
+  .lang-switch[data-current='cs'] [data-code='cs'] {
+    --pen: var(--line-bold);
+  }
+}
+
+/* Site nav (Paper: "v3 - Header and footer options", A). Desktop: beside the
+   language switch. Phones: a second row under the
+   wordmark. The links match the wordmark in size. The current section carries
+   the pink underline the current language has; the other link shows it on
+   hover. */
+.site-header .wrapper {
+  flex-wrap: wrap;
+  row-gap: var(--space-2xs);
+}
+.header-end {
+  display: contents;
+}
+.site-nav {
+  display: none; /* phones: the links live in the menu sheet */
+  gap: var(--space-m);
+  font-size: var(--step-0);
+}
+.site-nav a {
+  --pen: 0px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .site-nav a:hover {
+    --pen: var(--line-bold);
+    --press: 1; /* the line itself is the hover here */
+  }
+}
+.site-nav a[aria-current='page'],
+.site-footer a[aria-current='page'] {
+  font-weight: var(--weight-semibold);
+}
+.site-nav a[aria-current='page'] {
+  --pen: var(--line-bold);
+}
+@media (min-width: 64rem) {
+  .header-end {
+    display: flex;
+    align-items: center;
+    gap: var(--space-m);
+  }
+  .site-nav {
+    display: flex;
+  }
+}
+
+/* Edges (Paper: "v3 - Article bottom bar (mobile)"). The header, and on
+   articles the bottom bar, are the two edges of a receipt roll: each casts the
+   same faint shadow onto the text running under it, mirrored. On articles a
+   short fade lets the text curl away before the edge. ::before is the fade,
+   ::after the shadow painted over it. */
+.site-header,
+.bottom-bar {
+  --edge-dir: to bottom;
+  --edge-shadow-size: 0.5rem;
+  --edge-fade-size: 1rem;
+}
+.bottom-bar {
+  --edge-dir: to top;
+}
+.site-header::after,
+.site-header[data-fade]::before,
+.bottom-bar::after,
+.bottom-bar::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  pointer-events: none;
+}
+.site-header::before,
+.site-header::after {
+  top: 100%;
+}
+.bottom-bar::before,
+.bottom-bar::after {
+  bottom: 100%;
+}
+.site-header[data-fade]::before,
+.bottom-bar::before {
+  height: var(--edge-fade-size);
+  background: linear-gradient(var(--edge-dir), var(--edge-fade), transparent);
+}
+.site-header::after,
+.bottom-bar::after {
+  height: var(--edge-shadow-size);
+  background:
+    linear-gradient(var(--edge-dir), var(--edge-hairline) var(--line-thin), transparent var(--line-thin)),
+    linear-gradient(var(--edge-dir), var(--edge-shadow), transparent);
+}
+/* At the top of an article the title starts sharp: the header's fade waits for the first scroll. */
+.site-header[data-fade]::before {
+  opacity: 0;
+  transition: opacity var(--duration-m) var(--ease-out);
+}
+.site-header[data-fade][data-scrolled]::before {
+  opacity: 1;
+}
+
+/* Phone menu (Paper: "v3 - Phone nav options", C). A Menu button in the thumb
+   zone opens a sheet from below with the site nav; Close sits where Menu was.
+   It sits at the same spot on every page: in the bottom bar on articles,
+   floating elsewhere. On the landing it waits until "How I work" has scrolled
+   clear (REVEAL in base.11ty.jsx). Desktop has the nav in the header. */
+.menu-button,
+.menu-sheet,
+.bottom-bar {
+  --menu-button-height: 3rem; /* a 48px tap target */
+  --menu-button-inset: var(
+    --space-xs
+  ); /* from the bottom edge: with the button, the bottom bar matches the header's height */
+}
+.menu-button {
+  --menu-button-shadow: 0 6px 20px rgb(20 20 20 / 0.22); /* lifts the floating button off the text */
+
+  position: fixed;
+  right: var(--gutter);
+  bottom: calc(var(--menu-button-inset) + env(safe-area-inset-bottom));
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  height: var(--menu-button-height);
+  padding-inline: var(--space-s);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  box-shadow: var(--menu-button-shadow);
+  color: var(--paper);
+  font: inherit;
+  font-size: var(--step-0);
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+  transform-origin: 50% 100%;
+  transition: scale var(--duration-s) var(--ease-out);
+}
+/* Press: a small give under the thumb, in place of the tap highlight. */
+.menu-button:active {
+  scale: 0.97;
+}
+.menu-button svg {
+  width: 1.1em;
+  height: 1.1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+/* Articles (Paper: "v3 - Article bottom bar (mobile)"): a white bar mirroring
+   the header, "← Writing" on the wordmark's edge and Menu on the language
+   switch's edge. */
+.bottom-bar {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 20;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--menu-button-inset) var(--gutter) calc(var(--menu-button-inset) + env(safe-area-inset-bottom));
+  background: var(--paper);
+  transform-origin: 50% 100%;
+}
+.bottom-bar .menu-button {
+  position: static;
+  box-shadow: none;
+}
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  height: var(--menu-button-height);
+  margin-left: calc(-1 * var(--space-xs)); /* a wider tap target, the text stays on the gutter */
+  padding-inline: var(--space-xs);
+  color: var(--ink);
+  font-size: var(--step-0);
+  font-weight: var(--weight-semibold);
+  --pen: 0px;
+}
+.back-link span {
+  color: var(--accent);
+}
+
+/* Reveal, shared by the Menu button on the landing and the bottom bar on
+   articles: it comes in from below and leaves the same way, quicker on the
+   way out. Visibility flips at once on entry and only after the exit, so a
+   hidden control never takes a tap or focus. Both share one motion: they
+   slide whole on the drawer curve, without fading or shrinking, a little
+   slower than the menu sheet, since they arrive unasked while the reader
+   reads. Each sets only how far it travels to leave the screen. */
+[data-reveal] {
+  --reveal-from: translateY(calc(100% + var(--menu-button-inset) + env(safe-area-inset-bottom)));
+  --reveal-opacity: 1;
+  --reveal-ease: var(--ease-drawer);
+  --reveal-in: calc(1.4 * var(--duration-xl));
+  --reveal-out: var(--duration-l);
+
+  transition:
+    opacity var(--reveal-in) var(--reveal-ease),
+    transform var(--reveal-in) var(--reveal-ease),
+    scale var(--duration-s) var(--ease-out),
+    visibility 0s;
+}
+[data-reveal]:not([data-shown]) {
+  opacity: var(--reveal-opacity);
+  visibility: hidden;
+  transform: var(--reveal-from);
+  transition:
+    opacity var(--reveal-out) var(--reveal-ease),
+    transform var(--reveal-out) var(--reveal-ease),
+    scale var(--duration-s) var(--ease-out),
+    visibility 0s var(--reveal-out);
+}
+/* The bar travels far enough to take its fade and shadow below the screen edge too. */
+.bottom-bar[data-reveal] {
+  --reveal-from: translateY(calc(100% + var(--edge-fade-size)));
+}
+
+.menu-sheet {
+  inset: auto 0 0;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: var(--space-s) var(--gutter)
+    calc(var(--menu-button-height) + var(--menu-button-inset) + var(--space-m) + env(safe-area-inset-bottom));
+  border: 0;
+  border-radius: var(--space-m) var(--space-m) 0 0;
+  background: var(--paper);
+  color: var(--ink);
+  transform: translateY(100%);
+  /* Closing: back down the way it came, quicker than it opened. */
+  transition:
+    transform var(--duration-l) var(--ease-drawer),
+    overlay var(--duration-l) allow-discrete,
+    display var(--duration-l) allow-discrete;
+}
+.menu-sheet:popover-open {
+  transform: none;
+  transition:
+    transform var(--duration-xl) var(--ease-drawer),
+    overlay var(--duration-xl) allow-discrete,
+    display var(--duration-xl) allow-discrete;
+}
+@starting-style {
+  .menu-sheet:popover-open {
+    transform: translateY(100%);
+  }
+}
+.menu-sheet::backdrop {
+  background: var(--scrim);
+  opacity: 0;
+  transition:
+    opacity var(--duration-l) var(--ease-drawer),
+    overlay var(--duration-l) allow-discrete,
+    display var(--duration-l) allow-discrete;
+}
+.menu-sheet:popover-open::backdrop {
+  opacity: 1;
+  transition:
+    opacity var(--duration-xl) var(--ease-drawer),
+    overlay var(--duration-xl) allow-discrete,
+    display var(--duration-xl) allow-discrete;
+}
+@starting-style {
+  .menu-sheet:popover-open::backdrop {
+    opacity: 0;
+  }
+}
+/* The sheet's transform makes it the Close button's frame; it sits on the sheet's bottom edge, where Menu was. */
+.menu-sheet .menu-button {
+  position: absolute;
+  box-shadow: none;
+}
+.menu-links a {
+  position: relative;
+  display: block;
+  padding-block: var(--space-xs);
+  color: var(--pencil);
+  font-size: var(--step-2);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-tight);
+  --pen: 0px;
+}
+.menu-links a + a {
+  border-top: var(--line-thin) solid var(--rule);
+}
+/* The current page (Paper: "v3 - Menu active item options", A): full ink,
+   marked by a pink bar on the sheet's left edge. */
+.menu-links a[aria-current='page'] {
+  color: var(--ink);
+}
+.menu-links a[aria-current='page']::before {
+  content: '';
+  position: absolute;
+  inset-block: var(--space-xs);
+  left: calc(-1 * var(--gutter));
+  width: var(--space-3xs);
+  border-radius: 0 var(--radius-pill) var(--radius-pill) 0;
+  background: var(--accent);
+}
+/* Reduced motion: no travel, only the fades. */
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal]:not([data-shown]) {
+    opacity: 0;
+    transform: none;
+  }
+  .menu-sheet,
+  .menu-sheet:popover-open {
+    transform: none;
+    transition-property: opacity, overlay, display;
+  }
+  .menu-sheet {
+    opacity: 0;
+  }
+  .menu-sheet:popover-open {
+    opacity: 1;
+  }
+  @starting-style {
+    .menu-sheet:popover-open {
+      transform: none;
+      opacity: 0;
+    }
+  }
+}
+@media (min-width: 64rem) {
+  .menu-button,
+  .menu-sheet,
+  .bottom-bar {
+    display: none;
+  }
+}
+
+/* Footer (Paper: "v5 Footer A5"): a graphite band docked under every page
+   (body, base.css), the contact links, the site's links, then a quiet line,
+   on the right on desktop. Its top sits in the page's shade and lightens a
+   little way down. */
+.site-footer {
+  --tab-height: 3.325rem; /* the "Say hello" tab, 53px, of which its curve takes the top 22px; the desktop footer starts below it */
+
+  margin-top: var(--space-xl);
+  overflow: clip; /* the tab waits above the edge, out of sight */
+  border-top: var(--line-thin) solid var(--ink);
+  background: linear-gradient(var(--graphite-shade), var(--graphite) var(--space-xl)) var(--graphite);
+  color: var(--on-graphite);
+}
+.footer-inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+  padding-block: var(--space-m);
+}
+.footer-groups {
+  display: flex;
+  gap: var(--space-xl);
+}
+.footer-group ul {
+  padding: 0;
+  list-style: none;
+}
+.footer-group li + li {
+  margin-top: var(--space-xs);
+}
+.footer-note {
+  color: var(--on-graphite-quiet);
+  font-size: var(--step--1);
+}
+.footer-note a {
+  color: var(--on-graphite);
+}
+.heart {
+  display: inline-block;
+  width: 0.9em;
+  height: 0.8em;
+  vertical-align: -0.05em;
+  fill: var(--accent);
+}
+
+/* "Say hello" (desktop): a pull tab hanging from the footer's edge, the edge
+   line curving down into it and back up. The label starts on the page edge,
+   in line with the email under it, so the tab reaches left past the edge by
+   its curve and padding. It is lit from below, out of the page's shade. */
+.say-hello {
+  --tab-width: 14.7rem; /* 235px: fits "Say hello" and "Ozvěte se" with the arrow */
+  --tab-reach: 3.15rem; /* the curve (22px) and the padding (28px) before the label */
+  --reveal-from: translateY(-100%);
+
+  position: absolute;
+  top: calc(-1 * var(--line-thin)); /* over the footer's edge line, which the tab's own edge continues */
+  left: calc(-1 * var(--tab-reach));
+  display: none;
+  align-items: center;
+  gap: var(--space-xs);
+  width: var(--tab-width);
+  height: var(--tab-height);
+  padding-left: var(--tab-reach);
+  font-size: var(--step-0);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  line-height: 1;
+  text-decoration: none; /* the tab itself says it is a link: no underline, also on hover */
+  --pen: 0px;
+}
+.say-hello-tab {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.say-hello-fill {
+  fill: url(#say-hello-fill);
+}
+.say-hello-edge {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: var(--line-thin);
+  vector-effect: non-scaling-stroke; /* stays a hairline however wide the tab is drawn */
+}
+.say-hello-label,
+.say-hello-arrow {
+  position: relative;
+}
+.say-hello-arrow {
+  color: var(--accent);
+}
+
+@media (min-width: 64rem) {
+  .footer-inner {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+    /* Roomy enough to read beside the landing's booking link; the type is body size, as in an article. */
+    padding-block: calc(var(--tab-height) + var(--space-m)) var(--space-l);
+  }
+  .footer-groups {
+    font-size: var(--step-0);
+  }
+  .footer-group li + li {
+    margin-top: var(--space-2xs);
+  }
+  .footer-note {
+    font-size: var(--step-0);
+  }
+  .say-hello {
+    display: flex;
+  }
+}
+
+/* blocks/prose.css */
+/* Prose: running text rendered from Markdown - articles, the profile, the 404.
+   Pair it with .measure and .flow: the column and the rhythm come from there,
+   this block sets only what differs. Headings open a new group, so the space
+   above them is wider than the space below. */
+
+.prose {
+  line-height: var(--leading-body);
+}
+.prose h2 {
+  --flow-space: var(--space-l);
+}
+.prose h3 {
+  --flow-space: var(--space-m);
+  font-family: var(--font-text);
+  font-size: var(--step-0);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-snug);
+  letter-spacing: 0;
+}
+.prose h2 + *,
+.prose h3 + * {
+  --flow-space: var(--space-xs);
+}
+
+/* Links: one weight throughout, semibold, between the text and its bold. */
+.prose a {
+  font-weight: var(--weight-semibold);
+}
+
+/* Lists: pink markers; nested items step back in colour. */
+.prose ul,
+.prose ol {
+  padding-left: var(--space-m);
+}
+.prose li + li,
+.prose li > ul {
+  margin-top: var(--space-2xs);
+}
+.prose li > ul {
+  color: var(--pencil);
+}
+.prose li::marker {
+  color: var(--accent);
+}
+.prose ol > li::marker {
+  font-family: var(--font-display);
+}
+
+/* Media and boxes take a wider step before and after, so they read as their own group. */
+/* :where() keeps these weaker than the heading rules above. */
+.prose > :where(figure, .figure-pair, .prompt, .callout, .pull) {
+  --flow-space: var(--space-m);
+}
+.prose > :where(figure, .figure-pair, .prompt, .callout, .pull) + * {
+  --flow-space: var(--space-m);
+}
+
+/* blocks/media.css */
+/* Figures: in the reading column by default; .wide spans the whole wrapper,
+   .figure-pair sets two portraits side by side. A caption never runs wider
+   than the column, so its left edge and line length match the text. */
+
+figure img,
+figure video {
+  width: 100%;
+}
+figure video {
+  border: var(--line-thin) solid var(--rule);
+}
+figcaption {
+  max-width: var(--measure);
+  margin-top: var(--space-xs);
+  font-size: var(--step--1);
+  line-height: var(--leading-relaxed);
+  color: var(--pencil);
+}
+
+.figure-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-s);
+}
+
+/* An aside figure: a cover or portrait set in the right margin beside the
+   opening text, filling the margin from a wide gap to the page edge, the text
+   column left intact. On phones it comes first, as wide as a wide figure
+   such as a diagram. On desktop a figure may shrink itself by setting
+   --aside-scale (a factor, 1 by default) in its style attribute. */
+
+/* Its caption stands in for a heading beside the text, so it reads in ink. */
+.aside figcaption {
+  color: var(--ink);
+}
+.aside img {
+  border: var(--line-thin) solid var(--rule);
+  border-radius: var(--radius-s);
+}
+@media (min-width: 64rem) {
+  /* It fills the whole margin: what the column leaves, less a wide gap. */
+  .prose > figure.aside {
+    float: right;
+    width: calc((100% - var(--measure) - var(--space-l)) * var(--aside-scale, 1));
+    margin: 0 0 var(--space-s);
+  }
+  .prose > figure.aside + * {
+    --flow-space: 0;
+  }
+}
+.prose::after {
+  content: '';
+  display: block;
+  clear: both;
+}
+
+/* A narrow figure: a portrait photo kept to a comfortable height in the column. */
+.prose > figure.narrow {
+  --narrow-width: 26rem;
+
+  max-width: var(--narrow-width);
+}
+
+/* A row of phone screens that walk through a flow, each with a numbered
+   label under it: two by two on phones, one row of four from tablets up.
+   The screens keep a phone's rounded corners and a hairline, so white app
+   screens stay apart from the white page. */
+.prose .figure-screens {
+  --screen-radius: 1.5rem; /* a phone screen's corners, no other block rounds this much */
+
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-m) var(--space-s);
+  padding: 0;
+  list-style: none;
+}
+.prose .figure-screens > li {
+  margin: 0;
+  font-size: var(--step-0);
+  line-height: var(--leading-snug);
+}
+.figure-screens img {
+  display: block;
+  margin-bottom: var(--space-xs);
+  border: var(--line-thin) solid var(--rule);
+  border-radius: var(--screen-radius);
+}
+@media (min-width: 48rem) {
+  .prose .figure-screens {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-l);
+  }
+}
+
+/* blocks/lightbox.css */
+/* Lightbox: an article's photo opened large over a dimmed page, by
+   src/js/lightbox.js. The picture fills what the screen leaves, its caption
+   under it, and the controls sit along the bottom in the thumb zone: the
+   arrows and the count on the left, Close on the right, where Menu sits on
+   every other screen. Without the script none of this appears. */
+
+/* The photo in the article, made a button: it looks the same, plus a small
+   paper pill in the corner with an expand mark that says it opens. */
+.lightbox-trigger {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+.lightbox-cue {
+  --lightbox-cue: 2rem; /* small enough to sit on a photo without covering it */
+
+  position: absolute;
+  right: var(--space-2xs);
+  bottom: var(--space-2xs);
+  display: grid;
+  place-items: center;
+  width: var(--lightbox-cue);
+  height: var(--lightbox-cue);
+  border-radius: var(--radius-pill);
+  background: var(--paper);
+  color: var(--ink);
+}
+.lightbox-cue svg,
+.lightbox-button svg {
+  width: 1.1em;
+  height: 1.1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.lightbox-cue svg {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+.lightbox-trigger:focus-visible {
+  outline: var(--line-bold) solid var(--accent);
+  outline-offset: var(--line-bold);
+  border-radius: var(--radius-s);
+}
+
+.lightbox {
+  --lightbox-control: 3rem; /* a 48px tap target, as the Menu button */
+
+  position: fixed;
+  inset: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: var(--space-s);
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  padding: var(--space-s) var(--gutter) calc(var(--space-xs) + env(safe-area-inset-bottom));
+  border: 0;
+  outline: 0; /* it takes focus only to hold it inside; its controls show their own ring */
+  background: transparent;
+  color: var(--paper);
+  opacity: 0;
+  transition:
+    opacity var(--duration-m) var(--ease-out),
+    overlay var(--duration-m) allow-discrete,
+    display var(--duration-m) allow-discrete;
+}
+.lightbox:not([open]) {
+  display: none;
+}
+.lightbox[open] {
+  opacity: 1;
+}
+@starting-style {
+  .lightbox[open] {
+    opacity: 0;
+  }
+}
+.lightbox::backdrop {
+  background: var(--scrim-deep);
+}
+/* The page behind stays put while a photo is open. */
+html:has(.lightbox[open]) {
+  overflow: hidden;
+}
+
+.lightbox-figure {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  justify-items: center;
+  min-height: 0;
+}
+.lightbox-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.lightbox-caption {
+  max-width: var(--measure);
+  color: var(--paper);
+  text-align: center;
+}
+.lightbox-caption a {
+  color: inherit;
+}
+
+.lightbox-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-s);
+}
+.lightbox-step {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+}
+.lightbox-step[hidden] {
+  display: none;
+}
+.lightbox-count {
+  min-width: 4ch;
+  font-size: var(--step--1);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+/* Paper pills on the dark, the Menu button turned inside out. */
+.lightbox-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-2xs);
+  min-width: var(--lightbox-control);
+  height: var(--lightbox-control);
+  padding-inline: var(--space-s);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--step-0);
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+  transition: scale var(--duration-s) var(--ease-out);
+}
+.lightbox-button[data-step] {
+  padding-inline: 0;
+}
+.lightbox-button:active {
+  scale: 0.97;
+}
+.lightbox-button:focus-visible {
+  outline: var(--line-bold) solid var(--accent);
+  outline-offset: var(--line-bold);
+}
+.lightbox-button:disabled {
+  opacity: 0.32; /* nowhere further to go */
+  cursor: default;
+  scale: 1;
+}
+
+/* blocks/boxes.css */
+/* Boxes inside running text. Each opens with a .tag and shares one inner
+   padding, so their text lines up with each other:
+   .prompt       a prompt quoted to an AI: wash ground, ink edge, monospace
+   .callout      a warning: outlined, pink tag
+   .pull         a pull quote: display italic, pink edge; an optional footer
+                 in small pencil text says who said it
+   .ingredients  a recipe's ingredients: wash ground (see recipe.css) */
+
+.prompt,
+.callout,
+.ingredients {
+  --box-padding: var(--space-s) var(--space-m);
+
+  padding: var(--box-padding);
+}
+:is(.prompt, .callout, .ingredients) > * + * {
+  margin-top: var(--space-2xs);
+}
+
+.prompt {
+  background: var(--wash);
+  border-left: var(--line-bold) solid var(--ink);
+}
+.prompt p:not(.tag) {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+}
+
+.callout {
+  border: var(--line) solid var(--ink);
+}
+.prompt .tag {
+  color: var(--ink);
+}
+.callout .tag {
+  color: var(--accent);
+}
+
+.pull {
+  padding-left: var(--space-m);
+  border-left: var(--line-bold) solid var(--accent);
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-style: italic;
+  line-height: var(--leading-snug);
+}
+/* Who said it, or at least the context, under the quote. */
+.pull footer {
+  margin-top: var(--space-xs);
+  font-family: var(--font-text);
+  font-size: var(--step--1);
+  font-style: normal;
+  line-height: var(--leading-relaxed);
+  color: var(--pencil);
+}
+
+/* blocks/recipe.css */
+/* Recipe: the steps in the reading column, the ingredients beside them on
+   desktop, staying in view while the steps scroll past. On a phone the
+   ingredients come first. */
+
+.prose > .recipe {
+  max-width: none;
+}
+.recipe > * + * {
+  margin-top: var(--space-s);
+}
+.recipe h2 + * {
+  margin-top: var(--space-xs);
+}
+
+.ingredients {
+  background: var(--wash);
+  font-size: var(--step--1);
+}
+.ingredients ul {
+  padding: 0;
+  list-style: none;
+}
+.ingredients li + li {
+  margin-top: var(--space-2xs);
+}
+
+@media (min-width: 64rem) {
+  .recipe {
+    display: grid;
+    grid-template-columns: var(--measure) var(--sidebar);
+    column-gap: var(--space-l);
+    align-items: start;
+  }
+  .recipe > * {
+    grid-column: 1;
+  }
+  .recipe > * + * {
+    margin-top: 0;
+  }
+  .recipe > h2 + * {
+    margin-top: var(--space-xs);
+  }
+  .recipe > .ingredients {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    position: sticky;
+    top: calc(var(--header-clearance) + var(--space-s));
+  }
+}
+
+/* blocks/article.css */
+/* Article page: the header (title, date, lead), the body as .prose, and the
+   way on. Everything hangs off one left edge; the title may run wider than
+   the column, the date and lead may not. */
+
+.article > * {
+  --flow-space: var(--space-l);
+}
+.article-header h1 {
+  max-width: var(--measure-wide);
+  font-size: var(--step-4);
+}
+.article-lead {
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  line-height: var(--leading-relaxed);
+}
+.article-date {
+  display: block;
+  font-size: var(--step--1);
+  color: var(--pencil);
+}
+.article-header > * + * {
+  --flow-space: var(--space-s);
+}
+/* The date belongs to the title, so it sits closer; the body starts one step nearer than the way on. */
+.article-header > .article-date {
+  --flow-space: var(--space-xs);
+}
+.article-header + .prose {
+  --flow-space: var(--space-m);
+}
+
+/* The way on: one size throughout; the next article's title leads by weight, ink and underline, the rest stays pencil.
+   Phones show only the next article: the floating "← Writing" link in the thumb zone is the way back there.
+   It sits on the right, where the Menu button was before the bar left, so it is under the thumb once the
+   article is read. Desktop adds the back link on the left. */
+.article-nav {
+  display: flex;
+  justify-content: flex-end;
+  max-width: var(--measure);
+  font-size: var(--step-0);
+  color: var(--pencil);
+}
+.article .article-nav {
+  --flow-space: var(--space-xl);
+}
+.article-nav a {
+  --pen: 0px;
+
+  padding-block: var(--space-2xs); /* a taller tap target, same look */
+}
+.article-back {
+  display: none;
+}
+.article-back:hover {
+  --pen: var(--line);
+}
+.article-next {
+  text-align: end;
+}
+.article-next-title {
+  font-weight: var(--weight-semibold);
+  color: var(--ink);
+  --pen: var(--line);
+}
+@media (hover: hover) and (pointer: fine) {
+  .article-next:hover .article-next-title {
+    --press: 2;
+  }
+}
+
+@media (min-width: 64rem) {
+  .article-nav {
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-m);
+  }
+  .article-back {
+    display: inline;
+  }
+}
+
+/* blocks/page-title.css */
+/* A plain page's title, e.g. the Writing list: the title, then a wide gap before what it introduces. */
+
+.page-title + * {
+  margin-top: var(--space-l);
+}
+
+/* blocks/writing-list.css */
+/* Writing list: one row per article, year then title (and on the Writing
+   page the lead under it), parted by space alone.
+   The year sits in a fixed column so every title starts on one line.
+   Used on the Writing page; the landing shows selected work instead
+   (work-list.css). */
+
+.writing-list {
+  --year-column: 3.5rem;
+
+  padding: 0;
+  list-style: none;
+}
+.writing-list li {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3xs) var(--space-xs);
+  padding-block: var(--space-s);
+}
+.writing-year {
+  flex: 0 0 var(--year-column);
+  font-size: var(--step--1);
+  color: var(--pencil);
+}
+.writing-title {
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  line-height: var(--leading-snug);
+  --pen: 0px;
+}
+.writing-title:hover {
+  --pen: var(--line);
+}
+
+/* With leads (the Writing page): title and lead stack in the column beside
+   the year, the lead in pencil text a tight step under the title. */
+.writing-entry {
+  flex: 1;
+  min-width: 0;
+}
+.writing-lead {
+  max-width: var(--measure); /* the reading column, so a lead never runs the full width on desktop */
+  margin-top: var(--space-3xs);
+  font-size: var(--step-0);
+  line-height: var(--leading-relaxed);
+  color: var(--pencil);
+}
+
+/* blocks/work-list.css */
+/* Selected work (Paper: "v7 - Landing (desktop)"): three articles on the
+   landing, each a picture, its title and its lead. Picture and title are one
+   link; the lead stays outside it, so the link says only the title. Phones
+   stack the articles, desktop sets them in three columns. Every picture is cut
+   to one frame, so the titles start on one line. */
+
+.work-list {
+  --picture-ratio: 5 / 4; /* the frame every picture is cut to */
+  --cover-inset: 20%; /* a publication's cover stands in the frame on wash, its foot cut off by the frame's edge */
+
+  display: grid;
+  gap: var(--space-l);
+  padding: 0;
+  list-style: none;
+}
+.label + .work-list {
+  margin-top: var(--space-s);
+}
+
+.work-link {
+  display: block;
+}
+.work-picture {
+  width: 100%;
+  aspect-ratio: var(--picture-ratio);
+  object-fit: cover;
+  border-radius: var(--radius-s);
+}
+.work-picture.cover {
+  padding: var(--space-m) var(--cover-inset) 0;
+  object-position: 50% 0;
+  background: var(--wash);
+}
+
+/* Title and lead as in the Writing list: the title in display type with the
+   pen line on hover, the lead in pencil a tight step under it. */
+.work-title {
+  display: block;
+  margin-top: var(--space-s);
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  line-height: var(--leading-snug);
+}
+.work-link:hover .pen {
+  --pen: var(--line);
+}
+.work-lead {
+  margin-top: var(--space-3xs);
+  font-size: var(--step-0);
+  line-height: var(--leading-relaxed);
+  color: var(--pencil);
+}
+
+/* The "more" way-on link under the articles, flush left on the content edge
+   like the label. */
+.work-list + .more {
+  margin-top: var(--space-m);
+  font-size: var(--step-2); /* the way-on size, as "How I work" */
+  line-height: var(--leading-relaxed);
+}
+
+@media (min-width: 64rem) {
+  .work-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-m);
+  }
+}
+
+/* blocks/home.css */
+/* Landing (Paper: "v4 A - Marked-up draft"): the hello and pitch, selected
+   work (work-list.css), partners, and a closing line one step under the hello
+   with the booking link. Sections part by whitespace alone: the first gap is
+   short, so selected work follows the hello, the later ones are the page's
+   widest. On desktop
+   the photo joins the hello and the partners fit one row. */
+
+.hello,
+.cta {
+  --headline-width: 34rem; /* the hello wraps into three short lines beside the photo */
+  --pitch-width: 46rem;
+}
+
+.partners,
+.cta {
+  margin-top: var(--space-2xl);
+}
+
+.hello h1,
+.cta h2 {
+  max-width: var(--headline-width);
+  font-size: var(--step-4);
+  letter-spacing: var(--tracking-display);
+}
+/* One headline peak: the closing line sits a step under the hello. */
+.cta h2 {
+  font-size: var(--step-3);
+}
+/* The question gets a line of its own, a breath under the claim. */
+.cta-ask {
+  display: block;
+  margin-top: var(--space-xs);
+}
+/* Phones: the hello scales with the screen, so its four lines break in the
+   same places on every phone and "together" closes the third line. */
+.hello h1 {
+  --hello-chars: 9.7; /* line length in hello-sized ems that gives those breaks */
+  --hello-leading: 1.23; /* a touch looser than display type, for four lines */
+  --hello-min: 2rem; /* the smallest phones still get four lines */
+
+  font-size: clamp(var(--hello-min), (100vw - 2 * var(--gutter)) / var(--hello-chars), var(--step-4));
+  line-height: var(--hello-leading);
+  text-wrap: wrap;
+}
+.hello > * + * {
+  margin-top: var(--space-m);
+}
+/* Phones: the pitch is a step smaller with tighter paragraphs, so the whole
+   hello fits the first screen with "How I work" at its foot. */
+.pitch,
+.hello-more {
+  font-size: var(--step-2);
+  line-height: var(--leading-relaxed);
+}
+.pitch {
+  max-width: var(--pitch-width);
+  font-size: var(--step-1);
+}
+.pitch > * + * {
+  margin-top: var(--space-s);
+}
+.hello-photo {
+  display: none; /* phones go straight to the pitch */
+}
+
+/* Phones: the hello fills the first screen, so it opens on the claim alone,
+   and "How I work" closes it at the bottom right, where the thumb rests. */
+.hello {
+  display: flex;
+  flex-direction: column;
+  /* the screen under the header and main's top padding, less a breath under the link */
+  min-height: calc(100svh - var(--header-clearance) - var(--space-xl) - var(--space-m));
+}
+.hello-aside {
+  display: contents; /* phones: the link follows the pitch, the photo is hidden */
+}
+.hello-more {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: auto;
+  padding-top: var(--space-m); /* the hello's flow spacing, which skips the aside */
+}
+/* The way on: "How I work", "More writing" and booking share one look, a
+   semibold label on a thick pink pen line. */
+.way-on {
+  --link-underline: 3px; /* bolder than a text link: this is the way on */
+  --pen: 0px; /* the label carries the line, so the tap target's padding does not move it */
+
+  padding-block: var(--space-3xs); /* a taller tap target, same look */
+  font-weight: var(--weight-semibold);
+}
+.way-on-label {
+  --pen: var(--link-underline);
+}
+/* The pitch's invitation is a way on too, with the same line. It glides down
+   to booking, where the underline under "click" then draws in. */
+.pitch a {
+  --pen: 3px; /* the way-on line */
+
+  font-weight: var(--weight-semibold);
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.cta) {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Booking (Paper: "E1 A×C", trimmed): one strong ink button that opens the
+   calendar, and just under it email as the quiet second way. On phones the
+   button runs full width under the thumb. */
+.book {
+  --book-dot: 0.625rem;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin-top: var(--space-l);
+  text-align: center;
+}
+.book-action {
+  display: flex;
+}
+.book-button {
+  --pen: 0px; /* a button, not an underlined link */
+
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  padding: var(--space-s) var(--space-m);
+  border-radius: var(--radius-s);
+  background: var(--ink);
+  color: var(--paper);
+  font-size: var(--step-1);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-snug);
+  text-decoration: none;
+  transition:
+    background-color var(--duration-m) ease,
+    transform var(--duration-s) var(--ease-out);
+}
+.book-dot {
+  flex: none;
+  width: var(--book-dot);
+  height: var(--book-dot);
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  transition: transform var(--duration-m) var(--ease-out);
+}
+/* Hover lifts the ink a shade and swells the dot, as if about to be ticked;
+   the keyboard gets the same. A press gives a little under the finger.
+   Transitions, so a quick hover or a double tap turns back from where it is. */
+@media (hover: hover) and (pointer: fine) {
+  .book-button:hover {
+    background-color: var(--graphite);
+  }
+  .book-button:hover .book-dot {
+    transform: scale(1.4);
+  }
+}
+.book-button:focus-visible {
+  background-color: var(--graphite);
+}
+.book-button:focus-visible .book-dot {
+  transform: scale(1.4);
+}
+.book-button:active {
+  transform: scale(0.97);
+}
+@media (prefers-reduced-motion: reduce) {
+  /* the colour stays, the movement goes */
+  .book-button:active,
+  .book-button .book-dot {
+    transform: none;
+  }
+}
+.book-mail {
+  color: var(--pencil);
+  font-size: var(--step-0);
+  line-height: var(--leading-relaxed);
+}
+
+.label + .partner-strip {
+  margin-top: var(--space-s);
+}
+
+@media (min-width: 64rem) {
+  .hello {
+    --photo-width: 24rem;
+
+    display: grid;
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr) var(--photo-width);
+    grid-template-rows: auto 1fr; /* a taller photo column stretches the pitch row, never the gap under the hello */
+    column-gap: var(--space-m);
+  }
+  .hello-aside {
+    display: block;
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    margin-top: 0; /* the photo keeps its own small offset from the hello */
+  }
+  .hello-aside > * + * {
+    margin-top: var(--space-s);
+  }
+  .pitch {
+    font-size: var(--step-2);
+  }
+  .pitch > * + * {
+    margin-top: 1lh;
+  }
+  .hello h1 {
+    max-width: none;
+    font-size: var(--step-4);
+    line-height: var(--leading-tight);
+    text-wrap: balance;
+  }
+  .hello-more {
+    justify-content: flex-start;
+    padding: 0;
+  }
+  .hello-photo {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    margin-top: var(--space-xs);
+    object-fit: cover;
+    object-position: 50% 10%;
+    border-radius: var(--radius-s);
+  }
+  .cta h2 {
+    max-width: none; /* the claim runs on one line, the question under it */
+  }
+  .book {
+    align-items: flex-start;
+    text-align: start;
+  }
+  .book-button {
+    flex: none;
+    padding-inline: var(--space-m) calc(var(--space-m) + var(--space-3xs));
+  }
+}
+
+/* blocks/profile.css */
+/* Profile (Paper: "B Labelled rows"): a wide photo under the title, the intro
+   set under the column of row headings, then one row per part - the process
+   and Get in touch - each with its heading in the left column. Whitespace
+   alone parts the rows and the steps. The process rows number themselves.
+   Phones stack every row: heading, then its text. */
+
+.profile {
+  --label-width: 17.5rem; /* the headings' column, 280px: "How we work together" breaks onto two lines in it */
+  --number-width: 2.5rem; /* the step numbers' column, so a step's text starts after its number */
+
+  padding-bottom: var(--space-xl);
+}
+
+.profile h1 + .profile-photo {
+  margin-top: var(--space-l);
+}
+.profile-photo img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: 62% 15%;
+  border-radius: var(--radius-s);
+}
+
+.profile-photo + .profile-intro {
+  margin-top: var(--space-l);
+}
+/* The first paragraph is the claim, set a step up in display type. */
+.profile-intro > :first-child {
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  line-height: var(--leading-relaxed);
+  letter-spacing: var(--tracking-tight);
+}
+
+.profile-row {
+  margin-top: var(--space-xl);
+}
+.profile-row > h2 {
+  margin-bottom: var(--space-s);
+}
+
+/* Steps: a number, the step's name, its text under the name. A wide step of
+   space parts one step from the next. */
+.profile-steps {
+  counter-reset: step;
+}
+.profile-steps h3 {
+  display: flex;
+  align-items: baseline;
+}
+.profile-steps h3::before {
+  content: counter(step, decimal-leading-zero);
+  counter-increment: step;
+  flex-shrink: 0;
+  width: var(--number-width);
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  font-weight: var(--weight-regular);
+  color: var(--pencil);
+}
+.profile-steps h3:not(:first-child) {
+  --flow-space: var(--space-l);
+}
+.profile-steps p {
+  padding-left: var(--number-width);
+}
+/* The article that shows the step stands on its own line, a tight step under the text. */
+.profile-steps p + p {
+  --flow-space: var(--space-2xs);
+}
+
+@media (min-width: 64rem) {
+  .profile-photo img {
+    aspect-ratio: 20 / 7;
+    object-position: 60% 12%;
+  }
+
+  /* The intro starts where the row texts start, under the headings' column. */
+  .profile-intro {
+    max-width: calc(var(--label-width) + var(--measure));
+    padding-left: var(--label-width);
+  }
+
+  .profile-row {
+    display: grid;
+    grid-template-columns: var(--label-width) minmax(0, var(--measure));
+    align-items: start;
+  }
+  .profile-row > h2 {
+    grid-area: 1 / 1;
+    margin-bottom: 0;
+    padding-right: var(--space-m);
+  }
+  .profile-row > :not(h2) {
+    grid-area: 1 / 2;
+  }
+}
+
+/* blocks/partner-strip.css */
+/* Partner strip: logos in full colour, set straight on the page. On a phone it
+   scrolls sideways and bleeds to the screen edge, so a cut-off logo reads as
+   "more this way"; on desktop the logos share one row, the first flush with the
+   content edge on the left and the last on the right. */
+
+.partner-strip {
+  --tile-width: calc(
+    (100vw - var(--gutter)) / 2.5 - var(--space-2xs)
+  ); /* phones: two and a half tiles, so the third is cut */
+  --tile-height: 5.5rem;
+  --logo-side: 3.8rem; /* the side of a square logo; every logo gets this square's area (--logo-k, home.11ty.jsx) */
+
+  display: flex;
+  gap: var(--space-2xs);
+  margin-inline: calc(-1 * var(--gutter));
+  padding: 0 var(--gutter);
+  scroll-padding-inline: var(--gutter);
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.partner-strip li {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+}
+.partner-strip a {
+  --pen: 0px;
+
+  display: grid;
+  place-items: center;
+  width: var(--tile-width);
+  height: var(--tile-height);
+  padding: var(--space-xs) 0;
+}
+.partner-strip img {
+  width: auto;
+  max-width: 100%;
+  height: calc(var(--logo-side) * var(--logo-k, 1));
+  object-fit: contain;
+}
+
+@media (min-width: 64rem) {
+  .partner-strip {
+    --tile-height: 6.5rem;
+    --logo-side: 4.6rem;
+
+    justify-content: space-between;
+    margin-inline: 0;
+    padding: 0;
+    overflow: visible;
+  }
+  .partner-strip a {
+    width: auto;
+  }
+  .partner-strip [data-clone] {
+    display: none; /* the loop's copies, phones only */
+  }
+}
+
+/* blocks/marks.css */
+/* Marker: a hand-drawn riso-pink stroke on one word, a circle round the
+   hello's "together" and a double underline under the closing line's
+   "click". Each draws in once, like a pen, thin where it lands and lifts: the
+   circle a moment after the page loads, the underline once the closing line
+   has stayed in view for a while (src/js/marks.js). With
+   reduced motion or without the script the strokes are simply there. */
+
+.mark {
+  --mark-stroke: 2.2px; /* a pen's full width, in drawing units: the drawings scale about 1.15 times, so it lands near 2.5px */
+  --mark-wait: 0.8s; /* the hello is read first, then circled */
+
+  position: relative;
+  display: inline-block;
+}
+.mark-keep {
+  white-space: nowrap;
+}
+.mark-stroke {
+  position: absolute;
+  max-width: none; /* the circle reaches past its word */
+  overflow: visible;
+  fill: none;
+  stroke: var(--accent);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+/* Each line is short pieces, each with its share of the pen's pressure
+   (src/_includes/marks.js); round caps blend one width into the next. */
+.mark-stroke path {
+  stroke-width: calc(var(--mark-stroke) * var(--w, 1));
+}
+.mark-circle .mark-stroke {
+  top: -0.3em;
+  left: calc(-0.45em - 5px);
+  width: calc(100% + 1.05em); /* a roomy loop; the italic leans past its box on the right */
+  height: calc(100% + 0.6em);
+  transform: rotate(-2deg);
+}
+.mark-scribble .mark-stroke {
+  top: calc(100% - 0.04em); /* clear of the word, clear of the next line */
+  left: -0.12em;
+  width: calc(100% + 0.75em); /* runs a little past the word, under its full stop */
+  height: 0.42em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mark-circle path,
+  .marks-ready .mark-scribble path {
+    visibility: hidden; /* until its turn: a short piece's round cap would show as a dot */
+    stroke-dasharray: 1 2;
+    stroke-dashoffset: 1;
+  }
+  /* Each piece draws over its own slice of the stroke's time, at an even
+     pace, so the pieces together keep the stroke's easing. */
+  .mark-circle path {
+    animation: mark-draw calc(var(--for) * var(--duration-hand)) linear
+      calc(var(--mark-wait) + var(--at) * var(--duration-hand)) forwards;
+  }
+  .marks-ready .mark-scribble.is-seen path {
+    /* Like underlining a result: the first line, the pen lifts, then the second. */
+    animation: mark-draw calc(var(--for) * var(--duration-xl)) linear
+      calc(var(--at) * var(--duration-xl) + var(--line) * (var(--duration-xl) + var(--duration-m))) forwards;
+  }
+}
+@keyframes mark-draw {
+  from {
+    visibility: visible;
+  }
+  to {
+    visibility: visible;
+    stroke-dashoffset: 0;
+  }
+}
+
+/* blocks/not-found.css */
+/* The 404 pages: a photo of a dog looking up, with a huge 404 chalked on
+   the paving above it, and the title and the ways on beside it on desktop,
+   below it on phones. */
+
+.not-found {
+  --not-found-code-size: clamp(6rem, 3.5rem + 11vw, 11rem); /* the 404, as big as chalk on the paving */
+  --not-found-photo-width: 30rem; /* the portrait photo, kept below a screen's height on desktop */
+
+  display: grid;
+  gap: var(--space-l);
+  align-items: center;
+  padding-block: var(--space-l) var(--space-xl);
+}
+
+.not-found-photo {
+  position: relative;
+  max-width: var(--not-found-photo-width);
+}
+
+.not-found-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-s);
+}
+
+/* Chalk on the paving: paper white, letting a hint of the bricks through. */
+.not-found-code {
+  position: absolute;
+  top: var(--space-xs);
+  left: var(--space-s);
+  margin: 0;
+  color: color-mix(in srgb, var(--paper) 88%, transparent);
+  font-family: var(--font-display);
+  font-size: var(--not-found-code-size);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-display);
+  line-height: 1;
+  pointer-events: none;
+}
+
+.not-found-title {
+  font-size: var(--step-5);
+}
+
+.not-found-lead {
+  --flow-space: var(--space-2xs);
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  line-height: var(--leading-relaxed);
+}
+
+@media (min-width: 64rem) {
+  .not-found {
+    grid-template-columns: auto 1fr;
+    gap: var(--space-2xl);
+  }
+}

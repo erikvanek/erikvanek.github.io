@@ -1,0 +1,128 @@
+<!doctype html><html lang="cs"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Osobní průvodce zdravotně-sociálním systémem | Erik Vaněk</title><meta name="description" content="Případová studie o Jarmilce, AI průvodkyni zdravotními a sociálními službami v Jihomoravském kraji. Od přerámování zadání přes výzkum, workshopy a business case až po prototyp otestovaný s uživateli."/><meta property="og:type" content="article"/><link rel="alternate" hreflang="cs" href="https://www.erikvanek.com/cs/jarmilka/"/><link rel="alternate" hreflang="en" href="https://www.erikvanek.com/jarmilka/"/><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;family=JetBrains+Mono:wght@400&amp;display=swap"/><link rel="stylesheet" href="/css/site.css"/><noscript><style>[data-reveal]:not([data-shown]) { opacity: 1; visibility: visible; transform: none; }</style></noscript></head><body><header class="site-header" data-fade><div class="wrapper"><a class="wordmark" href="/cs/">erikvanek.com</a><div class="header-end"><nav class="site-nav" aria-label="Web"><a href="/cs/texty/" aria-current="page">Texty</a><a href="/cs/profil/">Jak pracuju</a></nav><nav class="lang-switch" aria-label="Jazyk" data-current="cs"><span class="lang-thumb" aria-hidden="true"></span><a href="/jarmilka/" hreflang="en" lang="en" data-code="en" data-lang-choice="en" title="English">EN</a><span class="pen" data-code="cs" aria-current="true">CS</span></nav></div></div></header><main id="main"><article class="article wrapper flow"><header class="article-header measure flow"><h1>Osobní průvodce zdravotně-sociálním systémem</h1><time class="article-date" datetime="2025-01-26">26. ledna 2025</time><p class="article-lead">S agenturou JINAG jsem hledal, jak by se lidé mohli snáz vyznat ve zdravotních a sociálních službách v kraji.</p></header><div class="prose measure flow"><figure class="aside" style="--aside-scale: 0.75">
+  <a href="https://docs.google.com/document/d/188araLmBElpe4zVtzQd_4QUJ_5Dl2y613mhi4uM7a8A/edit?tab=t.0" target="_blank" rel="noopener"><img src="/img/writing/jarmilka/business-case-cover.jpg" alt="Obálka business casu Jarmilka: fotka Země z vesmíru nad nadpisem Jarmilka, osobní průvodce zdravotně-sociální sítí, s logem JINAG" width="889" height="1309"></a>
+  <figcaption>Business case Jarmilky, celý text najdete v <a href="https://docs.google.com/document/d/188araLmBElpe4zVtzQd_4QUJ_5Dl2y613mhi4uM7a8A/edit?tab=t.0" target="_blank" rel="noopener">Google Docs</a>.</figcaption>
+</figure>
+<p>V roce 2024 za mnou přišla Jihomoravská inovační agentura <a href="https://jinag.eu/" target="_blank" rel="noopener">JINAG</a> s jednoduchým zadáním: postavit webový portál se všemi zdravotními a sociálními službami v kraji, aby lidé věděli, kam se obrátit. Bylo by snadné říct „jasně, pojďme na to“. Místo toho jsem nabídl podívat se na problém systémověji.</p>
+<p>Navrhl jsem, abychom se nejdřív soustředili na potřeby poskytovatelů péče a lidí, kteří péči dostávají, a teprve potom hledali nejlepší způsob, jak řešit jejich problémy a frustrace. Jedním z prvních kroků byly rozhovory s klíčovými aktéry v kraji o tom, jak nedostatek informací vnímají.</p>
+<blockquote class="pull"><p>Jak se my jako zdravotníci vůbec dozvíme, že se někde v domově uvolnilo místo?</p><footer>aktér z krajského zdravotně-sociálního ekosystému</footer></blockquote>
+<p>Když se v systému ztrácejí i lidé, kteří v něm každý den pracují, <strong>další katalog toho moc nespraví</strong>. Katalog nikomu nepomůže pochopit systém, ve kterém pracuje, ani kdo má co na starosti.</p>
+<h2>Zadání za zadáním</h2>
+<p>Zdravotní a sociální péči v Česku řídí dvě ministerstva, každé s vlastními pravidly a kulturou. Kdo potřebuje služby z obou světů najednou, třeba stárnoucí rodič po hospitalizaci, ocitne se přesně na jejich švu. Kraj už měl katalogy, registry i linky pomoci, a klienti přesto nedokázali odpovědět na tu nejzákladnější otázku: <strong>co mám teď dělat?</strong></p>
+<p>Než jsme cokoli navrhli, dohodli jsme se s JINAG na širší designové výzvě: <em>Jak by mohla vypadat účinná navigace zdravotními a sociálními službami pro různé lidi v kraji?</em> Projekt tak dostal prostor jít dál než k prvnímu samozřejmému řešení, statickému webu.</p>
+<figure class="wide">
+  <svg viewBox="-61 -121 1783 990" role="img" aria-labelledby="jarmilka-diamond-cs" style="width:100%;height:auto;font-family:var(--font-text, system-ui, sans-serif)" fill="var(--ink, #141414)"><title id="jarmilka-diamond-cs">Projekt Jarmilka na modelu double diamond</title><polygon points="42,356 223,175 404,356 223,537" fill="var(--wash, #f6f6f6)" stroke="var(--ink, #141414)" stroke-width="3" stroke-dasharray="10 8"/><text x="223" y="321" text-anchor="middle" font-size="25">desk research</text><text x="223" y="355" text-anchor="middle" font-size="25">stakeholder rozhovory</text><text x="223" y="395" text-anchor="middle" font-size="25">úvodní strategický</text><text x="223" y="425" text-anchor="middle" font-size="25">workshop</text><polygon points="409,356 1045,356 727,674" fill="var(--wash, #f6f6f6)"/><line x1="409" y1="356" x2="1045" y2="356" stroke="var(--ink, #141414)" stroke-width="1.5"/><line x1="727" y1="38" x2="727" y2="356" stroke="var(--ink, #141414)" stroke-width="1.5"/><polygon points="409,356 727,38 1045,356 727,674" fill="none" stroke="var(--ink, #141414)" stroke-width="3"/><text x="632" y="254" text-anchor="middle" font-size="84" font-weight="700" letter-spacing="-6">15</text><text x="634" y="294" text-anchor="middle" font-size="24">hloubkových</text><text x="634" y="326" text-anchor="middle" font-size="24">rozhovorů</text><text x="818" y="254" text-anchor="middle" font-size="84" font-weight="700" letter-spacing="-6">11</text><text x="820" y="294" text-anchor="middle" font-size="24">vhledů</text><text x="727" y="446" text-anchor="middle" font-size="39" font-weight="600">analýza</text><text x="727" y="490" text-anchor="middle" font-size="39" font-weight="600">+ syntéza</text><polygon points="1367,38 1685,356 1367,674" fill="var(--wash, #f6f6f6)"/><line x1="1367" y1="38" x2="1367" y2="674" stroke="var(--ink, #141414)" stroke-width="1.5"/><polygon points="1049,356 1367,38 1685,356 1367,674" fill="none" stroke="var(--ink, #141414)" stroke-width="3"/><text x="1344" y="291" text-anchor="end" font-size="26">3 ideační</text><text x="1344" y="323" text-anchor="end" font-size="26">workshopy</text><text x="1344" y="396" text-anchor="end" font-size="26">prototypování</text><text x="1344" y="474" text-anchor="end" font-size="26">testování</text><text x="1391" y="374" text-anchor="start" font-size="46" font-weight="700">Jarmilka</text><text x="1391" y="437" text-anchor="start" font-size="24" fill="var(--pencil, #5e5e5e)" font-style="italic">+ 3 doplňkové</text><text x="1391" y="470" text-anchor="start" font-size="24" fill="var(--pencil, #5e5e5e)" font-style="italic">business cases</text><circle cx="406" cy="356" r="32" fill="var(--paper, #ffffff)" stroke="var(--ink, #141414)" stroke-width="3" stroke-dasharray="7 6"/><circle cx="1047" cy="356" r="32" fill="var(--paper, #ffffff)" stroke="var(--accent, #ee2f7c)" stroke-width="4"/><circle cx="1688" cy="356" r="32" fill="var(--paper, #ffffff)" stroke="var(--accent, #ee2f7c)" stroke-width="4"/><circle cx="1688" cy="356" r="21" fill="var(--accent, #ee2f7c)"/><g transform="translate(0 -57)"><path d="M 31,-53 H 347 Q 365,-53 365,-35 V 115 Q 365,133 347,133 H 233 Q 231,155 247,175 Q 211,167 195,133 H 31 Q 11,133 11,113 V -33 Q 11,-53 31,-53 Z" fill="var(--ink, #141414)"/><path d="M 24,-60 H 340 Q 358,-60 358,-42 V 108 Q 358,126 340,126 H 226 Q 224,148 240,168 Q 204,160 188,126 H 24 Q 4,126 4,106 V -40 Q 4,-60 24,-60 Z" fill="var(--paper, #ffffff)" stroke="var(--ink, #141414)" stroke-width="3.5" stroke-linejoin="round"/><text x="28" y="-24" text-anchor="start" font-size="18" font-weight="700" fill="var(--pencil, #5e5e5e)" letter-spacing="3">PŮVODNÍ ZADÁNÍ</text><text x="28" y="20" text-anchor="start" font-size="31" font-weight="600" font-style="italic">„Postavte portál</text><text x="28" y="58" text-anchor="start" font-size="31" font-weight="600" font-style="italic">s informacemi o všech</text><text x="28" y="96" text-anchor="start" font-size="31" font-weight="600" font-style="italic">existujících službách“</text></g><text x="407" y="634" text-anchor="middle" font-size="29" font-weight="600">designová výzva</text><text x="407" y="671" text-anchor="middle" font-size="29" font-weight="600">+ výzkumný plán</text><text x="1047" y="638" text-anchor="middle" font-size="31" font-weight="600">4vrstvý</text><text x="1047" y="676" text-anchor="middle" font-size="31" font-weight="600">navigační model</text><text x="221" y="840" text-anchor="middle" font-size="26" font-weight="700" letter-spacing="6">(RE)FRAMING</text><text x="724" y="840" text-anchor="middle" font-size="26" font-weight="700" letter-spacing="6">DISCOVERY</text><text x="1365" y="840" text-anchor="middle" font-size="26" font-weight="700" letter-spacing="6">DELIVERY</text></svg>
+  <figcaption>Projekt Jarmilka na modelu double diamond, s prostorem pro přerámování původního zadání.</figcaption>
+</figure>
+<h2>Nasloucháme systému</h2>
+<p>Po rozhovorech s aktéry a úvodním strategickém workshopu jsem se vydal za co nejširším spektrem poskytovatelů péče v kraji. Nakonec jsem vedl <strong>15 hloubkových rozhovorů</strong> s klienty, pečujícími a poskytovateli služeb a zhustil je do <strong><a href="https://docs.google.com/document/d/1w-s4uIKMUS3NB0w1e3kiWg0_hlmxTDCfHEm7PftMZfQ/edit?tab=t.0#heading=h.o8y8523w3kmb" target="_blank" rel="noopener">11 vhledů</a></strong> o tom, co klienti a profesionálové potřebují, aby se v systému vyznali.</p>
+<p>Hlavní zjištění projekt přerámovalo podruhé. <strong>Šlo mnohem víc o navigaci, vztahy a důvěru než o chybějící informace.</strong> Informace existovaly, rozházené po portálech a psané úředním jazykem, jenže nic člověku nepomohlo vztáhnout je k vlastní situaci. Praktický lékař to řekl na rovinu:</p>
+<blockquote class="pull"><p>Kvůli tomu [pacienti nevědí, kdy je ten správný moment přijít k praktikovi] se péče stává pseudonedostupnou. Dostupná by byla, kdyby lidé věděli, co dělat, jenže oni to nevědí.</p><footer>praktický lékař o nízké zdravotní gramotnosti</footer></blockquote>
+<p>Lidé navíc hledají pomoc pozdě, ve stresu a často se za to stydí. Výzkum se zhustil do <strong>čtyřvrstvého modelu navigace</strong>, který klientům pomáhá víc než statické informace:</p>
+<ol>
+<li><strong>Informační vrstva</strong>: jeden jasný a aktuální přehled pro běžné situace.</li>
+<li><strong>Komunitní vrstva</strong>: místní kontaktní body jako knihovny nebo komunitní centra, bez stigmatu, které nese cesta na sociálku.</li>
+<li><strong>Expertní vrstva</strong>: osobní provázení tam, kde samotné informace na navigaci nestačí.</li>
+<li><strong>Preventivní vrstva</strong>: zvyšování zdravotní gramotnosti, hlavně u mladší generace.</li>
+</ol>
+<p>Žádný jednotlivý nástroj nepokryje všechny čtyři vrstvy. Jak už to u zapeklitých problémů bývá, cílem byla sada „sázek“, které výzvu řeší společně. Místo čekání na zázračné řešení, které nikdy nepřijde, jsme tak mohli prostor řešení rozdělit na stravitelnější kusy.</p>
+<h2>Nápady z workshopů</h2>
+<p>Vhledy jsem vzal zpátky za místními aktéry na tři ideační workshopy, jeden z nich na konferenci <a href="https://dny.ai" target="_blank" rel="noopener">Dny AI</a>. Aby účastníci dostali plastický obraz toho, co výzkum odhalil, sdílel jsem ho jako upravené <a href="https://www.sixpagermemo.com/" target="_blank" rel="noopener">six-pager memo</a>. Společně jsme vymýšleli nápady, které by mohly zjištěné mezery zacelit, a později jsme je testovali s reprezentativními uživateli.</p>
+<div class="figure-pair">
+  <figure>
+    <img src="/img/writing/jarmilka/workshop-memo.jpg" alt="Účastníci workshopu shora, jak třídí lepicí papírky na plakátu s nadpisem Nedostatečná gramotnost a informovanost do kategorií kde, kdy, co, kdo a proč, s vytištěným six-pagerem na stole" width="1342" height="1790" loading="lazy">
+  </figure>
+  <figure>
+    <img src="/img/writing/jarmilka/workshop-mapping.jpg" alt="Stůl pokrytý velkým archem s lepicími papírky seskupenými pod co vás zaujalo, co vás překvapilo a co vás naštvalo, vedle kdo, kdy, co, proč a kde" width="1342" height="1790" loading="lazy">
+  </figure>
+</div>
+<figure>
+  <img src="/img/writing/jarmilka/workshop-concept.jpg" alt="Plakát s náčrtem průvodce pro celý kraj: role kraje, funkce průvodce, potenciální poskytovatelé, financování a podpůrný nástroj, kolem ručně kreslené mapy s nadpisem Cool průvodce" width="1800" height="1205" loading="lazy">
+  <figcaption>Od six-pageru přes afinitní mapování k prvnímu konceptu: jeden průvodce na každou obec s rozšířenou působností, s krajským portálem v zádech.</figcaption>
+</figure>
+<p>Veřejný workshop na festivalu <a href="https://dny.ai" target="_blank" rel="noopener">Dny AI</a> 2024 se ptal, jestli by lidi jejich životními situacemi mohl provést nějaký nástroj postavený na AI. Tři nezávislé skupiny došly k <strong>nápadně podobným nápadům</strong>: konverzační průvodce, který vyslechne vaši situaci vašimi slovy a nasměruje vás ke správným službám.</p>
+<p>Z toho vznikla <strong>Jarmilka</strong>. Prošla sérií prototypů a důkladnou studií použitelnosti a skončila jako business case. Workshopy přinesly další tři business casy.</p>
+<p>Každý ze čtyř hýbe systémem za jinou páku:</p>
+<ol>
+<li><strong>Jarmilka</strong> působí přes technologii: digitální průvodkyně od otázky ke správné službě, která pokrývá informační vrstvu.</li>
+<li><strong>Kompas podpory</strong> působí přes lidi: certifikovaní poradci v obcích s rozšířenou působností po celém kraji, kteří osobně provedou tam, kde digitální nástroj nestačí.</li>
+<li><strong>Mosty k dospělosti</strong> působí přes vzdělávání: program pro základní a střední školy, který buduje sociální a zdravotní gramotnost.</li>
+<li><strong>Vzdělávání lékařů a sester pro komplexní péči</strong> míří na novou generaci zdravotníků: nové moduly na lékařských fakultách a zdravotnických školách, které připraví budoucí praktiky a sestry.</li>
+</ol>
+<h2>Design pro člověka v krizi</h2>
+<figure class="aside">
+  <a href="https://www.figma.com/proto/bfxhhYTW26rwx3KTTqx1GS/Jarmilka?node-id=9-2&p=f&viewport=237%2C1264%2C0.25&t=yPvV5ZNldI2a81JY-0&scaling=scale-down&content-scaling=fixed&starting-point-node-id=9%3A3" target="_blank" rel="noopener"><img style="border: 0; border-radius: 0" src="/img/writing/jarmilka/jarmilka-laptop.jpg" alt="Prototyp Jarmilky na obrazovce notebooku" width="1800" height="1106" loading="lazy"></a>
+  <figcaption>Interaktivní prototyp Jarmilky. Proklikejte si ho ve <a href="https://www.figma.com/proto/bfxhhYTW26rwx3KTTqx1GS/Jarmilka?node-id=9-2&p=f&viewport=237%2C1264%2C0.25&t=yPvV5ZNldI2a81JY-0&scaling=scale-down&content-scaling=fixed&starting-point-node-id=9%3A3" target="_blank" rel="noopener">Figmě</a>.</figcaption>
+</figure>
+<p>Uživatelé Jarmilky přicházejí ve složité životní situaci, často poprvé a s velmi různými digitálními dovednostmi. Vypůjčil jsem si přístup <em>individuálního plánování</em>, standard, se kterým sociální služby pracují při prvním setkání s klientem, a udělal z něj <strong>pět kroků, které rámují každý rozhovor</strong>: důvěra, popis, ověření, volba a kontakt.</p>
+<p>Jarmilka dostala i jméno, tvář a hlas, protože <a href="https://doi.org/10.2196/41017" target="_blank" rel="noopener">nástrojům s osobností lidé důvěřují snáz</a>. Sociální pracovník popsal, co je v tom prvním okamžiku ve hře:</p>
+<blockquote class="pull"><p>Vím, že když jim nepomůžu já, často se už na nikoho jiného neobrátí, protože když moje ochota nebude stoprocentní, nebudou mít důvěru.</p><footer>sociální pracovník</footer></blockquote>
+<p>První prototyp byl jen <strong>papír a tužka</strong>: desítky rychlých variant rozvržení, ovládacích prvků a textů, dokud jedna verze nebyla dost srozumitelná na to, abych ji ukázal lidem.</p>
+<h2>Low-fi testování použitelnosti</h2>
+<p>Papírový prototyp jsem otestoval s pěti účastníky metodou <a href="https://handbook.gitlab.com/handbook/upstream-studios/experience-research/rite/" target="_blank" rel="noopener">RITE</a>. Všichni prošli až do konce, ale narazili na několik zásadních problémů s použitelností:</p>
+<ol>
+<li><strong>Vizuální přehlcení</strong>, některé informace se zobrazovaly dvakrát.</li>
+<li><strong>Formulace a texty</strong>: nejednotné pojmy a příliš technický a neosobní tón.</li>
+<li><strong>Přechody mezi kroky</strong> nebyly dost jasné.</li>
+<li><strong>Chybějící okamžitá důvěra</strong> byla asi nejdůležitější opravit, protože důvěra rozhoduje, jestli lidé nástroj vůbec použijí.</li>
+</ol>
+<p>Ten poslední problém jeden z účastníků shrnul hned po prvních pár obrazovkách:</p>
+<blockquote class="pull"><p>Ještě tu není vybudovaná důvěra, takže se teď bojím psát citlivé věci.</p><footer>účastník testování použitelnosti při pohledu na první textové pole</footer></blockquote>
+<figure>
+  <img src="/img/writing/jarmilka/usability-testing.jpg" alt="Tři fotky z testování použitelnosti: ruce účastníka nad ručně kresleným papírovým prototypem na kavárenském stolku a dvě sezení s papírovými obrazovkami a poznámkami" width="1394" height="1600" loading="lazy">
+  <figcaption>Testování papírového prototypu metodou RITE.</figcaption>
+</figure>
+<p>Podle zjištění z testování jsem ve Figmě vytvořil vyspělejší verzi, která pokrývá celou cestu od uvítací obrazovky po výběr konkrétní služby. Tým JINAG ji prošel a použil ji při hledání financí a podpory pro celou iniciativu.</p>
+<h2>Na závěr</h2>
+<p>Jarmilka šev mezi zdravotní a sociální péčí sama nezacelí a nikdy to nebylo jejím cílem. Nabízí ale způsob, jak lidem přinést informace ve chvíli, kdy je potřebují, i když chatbot postavený na LLM nebude vyhovovat každé skupině uživatelů.</p>
+<p>Cenné bylo i to, že jsme s JINAG prošli standardním designovým procesem od začátku do konce: tým ho může použít jako šablonu pro další práci. A pokud se krajští aktéři a politici rozhodnou iniciativu podpořit a jít do toho, mají v ruce otestovaný a na datech postavený návrh toho, co takový nástroj potřebuje, aby uspěl.</p>
+<p>Jestli chcete do procesu nahlédnout hlouběji, tady jsou materiály z projektu:</p>
+<ul>
+<li><a href="https://www.figma.com/proto/bfxhhYTW26rwx3KTTqx1GS/Jarmilka?node-id=9-2&amp;p=f&amp;viewport=237%2C1264%2C0.25&amp;t=yPvV5ZNldI2a81JY-0&amp;scaling=scale-down&amp;content-scaling=fixed&amp;starting-point-node-id=9%3A3" target="_blank" rel="noopener">Interaktivní prototyp ve Figmě</a>: druhá verze, od uvítací obrazovky po vybranou službu</li>
+<li><a href="https://docs.google.com/document/d/1w-s4uIKMUS3NB0w1e3kiWg0_hlmxTDCfHEm7PftMZfQ/edit?tab=t.0" target="_blank" rel="noopener">Výzkumná zpráva</a>: 11 vhledů s podklady, výzkumné otázky a doporučení</li>
+<li><a href="https://docs.google.com/document/d/188araLmBElpe4zVtzQd_4QUJ_5Dl2y613mhi4uM7a8A/edit?tab=t.0" target="_blank" rel="noopener">Business case Jarmilky</a>: potřeba, přístup, přínosy, náklady a rizika</li>
+<li>Tři doplňkové business casy: <a href="https://docs.google.com/document/d/1EHMvm56slnT6K0NAWcuDu_X4XHwpxVcXI0uzV9tUcO4/edit?usp=sharing" target="_blank" rel="noopener">Kompas podpory</a>, <a href="https://docs.google.com/document/d/11O2yiS4BJeWmAG1VbcgqMuU3vw5L538NFa-zYX84Wjk/edit?usp=sharing" target="_blank" rel="noopener">Mosty k dospělosti</a> a <a href="https://docs.google.com/document/d/1gWHoN8TrFC-neVa7iBhbtdvEoVpbyqA_HczZ1EI8Mdw/edit?usp=sharing" target="_blank" rel="noopener">Vzdělávání lékařů a sester pro komplexní péči</a></li>
+</ul>
+<p><em>Děkuju týmu JINAG a všem, kdo nám věnovali svůj čas v rozhovorech, na workshopech a při testování!</em></p>
+</div><nav class="article-nav" aria-label="Texty"><a class="article-back" href="/cs/texty/">← Všechny texty</a><a class="article-next" href="/cs/je-kodovani-mrtve/"><span class="article-next-label">Další:</span> <span class="article-next-title pen">Je kódování mrtvé? Případová studie o prototypování s LLM</span></a></nav></article></main><div class="bottom-bar" data-reveal="true"><a class="back-link" href="/cs/texty/"><span aria-hidden="true">←</span>Texty</a><button class="menu-button" type="button" popovertarget="site-menu" aria-haspopup="true"><svg viewBox="0 0 18 14" aria-hidden="true"><path d="M1 1H17M1 7H17M1 13H17"></path></svg>Menu</button></div><div class="menu-sheet" id="site-menu" popover="auto"><nav class="menu-links" aria-label="Web"><a href="/cs/">Domů</a><a href="/cs/texty/" aria-current="page">Texty</a><a href="/cs/profil/">Jak pracuju</a></nav><button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="hide"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1L13 13M13 1L1 13"></path></svg>Zavřít</button></div><footer class="site-footer"><div class="wrapper footer-inner"><a class="say-hello" href="mailto:me@erikvanek.com"><svg class="say-hello-tab" viewBox="0 0 168 38" aria-hidden="true" focusable="false"><defs><linearGradient id="say-hello-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color: var(--graphite-shade)"></stop><stop offset="1" style="stop-color: var(--graphite-lift)"></stop></linearGradient></defs><path class="say-hello-fill" d="M0 0.5A16 16 0 0 1 16 16.5V25A13 13 0 0 0 29 38H139A13 13 0 0 0 152 25V16.5A16 16 0 0 1 168 0.5Z"></path><path class="say-hello-edge" d="M0 0.5A16 16 0 0 1 16 16.5V25A13 13 0 0 0 29 37.5H139A13 13 0 0 0 152 25V16.5A16 16 0 0 1 168 0.5"></path></svg><span class="say-hello-label">Ozvěte se</span><span class="say-hello-arrow" aria-hidden="true">↘</span></a><div class="footer-groups"><div class="footer-group"><h2 class="visually-hidden">Kontakt</h2><ul role="list"><li><a href="mailto:me@erikvanek.com">me@erikvanek.com</a></li><li><a href="https://www.linkedin.com/in/erikvanek/">LinkedIn</a></li><li><a href="https://github.com/erikvanek/">GitHub</a></li></ul></div><nav class="footer-group" aria-label="Web"><ul role="list"><li><a href="/cs/texty/" aria-current="page">Texty</a></li><li><a href="/cs/profil/">Jak pracuju</a></li></ul></nav></div><p class="footer-note">Postaveno s <svg class="heart" viewBox="0 0 16 14" role="img" aria-label="láskou"><path d="M8 13.5 1.6 7.3A3.9 3.9 0 0 1 7.2 1.9L8 2.7l.8-.8a3.9 3.9 0 0 1 5.6 5.4Z"></path></svg> a <a href="https://github.com/11ty/eleventy">Eleventy</a></p></div></footer><script>{
+const footer = document.querySelector('.site-footer')
+const tab = footer && footer.querySelector('.say-hello')
+if (tab && 'IntersectionObserver' in window) {
+  tab.setAttribute('data-reveal', '')
+  const seen = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return
+    tab.setAttribute('data-shown', '')
+    seen.disconnect()
+  }, { threshold: 0.6 })
+  seen.observe(footer)
+}
+}</script><script>const nav = document.querySelector('.lang-switch')
+const thumb = nav.querySelector('.lang-thumb')
+for (const link of nav.querySelectorAll('[data-lang-choice]')) {
+  link.addEventListener('click', (event) => {
+    try { localStorage.setItem('lang', link.dataset.langChoice) } catch {}
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || getComputedStyle(thumb).display === 'none') return
+    event.preventDefault()
+    nav.dataset.current = link.dataset.langChoice
+    setTimeout(() => { location.href = link.href }, 220)
+  })
+}
+addEventListener('pageshow', (event) => { if (event.persisted) nav.dataset.current = document.documentElement.lang })</script><script>{
+const CLEARANCE = 60
+const checks = []
+const watch = (el, attr, test) => { if (el) checks.push(() => el.toggleAttribute(attr, test(el.hasAttribute(attr)))) }
+const hello = document.querySelector('.hello-link')
+const articleNav = document.querySelector('.article-nav')
+const readOn = (shown) => scrollY > innerHeight / 3 + (shown ? 0 : CLEARANCE)
+if (hello) watch(document.querySelector('.menu-button[data-reveal]'), 'data-shown', (shown) => readOn(shown) && hello.getBoundingClientRect().bottom + CLEARANCE <= innerHeight)
+if (articleNav) {
+  watch(document.querySelector('.bottom-bar'), 'data-shown', (shown) => readOn(shown) && articleNav.getBoundingClientRect().top > innerHeight + (shown ? 0 : CLEARANCE))
+  watch(document.querySelector('.site-header'), 'data-scrolled', () => scrollY > 0)
+}
+let queued = false
+const run = () => { queued = false; for (const check of checks) check() }
+const queue = () => { if (!queued) { queued = true; requestAnimationFrame(run) } }
+addEventListener('scroll', queue, { passive: true })
+addEventListener('resize', queue)
+run()
+}</script><script src="/js/lightbox.js" data-enlarge="Otevřít ve velkém" data-previous="Předchozí fotka" data-next="Další fotka" data-close="Zavřít" data-position="Fotka {n} z {total}"></script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;17fbb912f698470cb0b944b5d1d6fdf8&quot;}"></script></body></html>
