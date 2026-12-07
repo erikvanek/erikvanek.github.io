@@ -496,7 +496,7 @@ const asset = import.meta.env.BASE_URL
 - Vyplňte přípravný list (najdete ho v Teams)
 - Cíl critu, rozsah a otázky, na které chcete odpověď
 - Každý z vás pak bude projekt prezentovat sám v jiné skupině
-- Mezitím vás rozdělím do dvojic/trojic
+- Mezitím vás rozdělím do trojic
 
 ::right::
 
@@ -560,7 +560,7 @@ hideInToc: true
 layout: groupwork
 hideInToc: true
 ---
-<RingTimer :minutes="36" :size="325" :rings="[{ parts: 3, label: 'Trojice' }, { parts: 2, label: 'Dvojice' }]" />
+<RingTimer :minutes="36" :size="325" :rings="[{ parts: 3, label: 'Trojice' }]" />
 
 <style>
 .slidev-layout.groupwork { display: flex; flex-direction: column; height: 100%; }
@@ -573,26 +573,6 @@ hideInToc: true
 <br/>
 
 🛑 **V 19:20 končí crit.**
--->
-
----
-layout: heading-body
-hideInToc: true
----
-
-# Co si odnášíte zpátky do týmu?
-
-<style>
-.slidev-layout { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
-.slidev-layout h1 { font-size: 2.6rem; }
-</style>
-
-<!--
-**Workshop: debrief critu <span style="white-space:nowrap">19:20–19:25 (1/1)</span>**
-
-<br/>
-
-🛑 **Nejpozději 19:25 končí workshop.**
 -->
 
 ---
@@ -620,10 +600,10 @@ const asset = import.meta.env.BASE_URL
 ::left::
 
 - Nejúčinnější způsob předání informace je příběhem
-- Každý příběh má „hrdinu“, překážku a vyústění
+- Každý příběh má „hrdinu“, překážku a rozuzlení
 - Nebojte se být ve sdělení osobní (obzvlášť pokud řešíte problém, který se vás dotýká)
-- „Představte si, že…“
-- Tip: Při stavbě příběhu začněte u jeho konce
+- „Představte si, že…“ - trochu klišé
+- Tip: Při tvorbě příběhu začněte u jeho konce
   - Nejdřív si ujasněte, co chcete předat, pak stavějte příběh
 
 ::right::
@@ -784,9 +764,9 @@ hideInToc: true
 # Co mě zajímá nejvíc
 
 - Iterace: rozdíl mezi první a druhou verzí
-- Co jste se naučili během projektu a na konci
+- Co jste se při projektu naučili
 - Jste s výsledkem spokojení? Co mu ještě chybí?
-- Co dál? Plánujete s tím něco, nebo končíte? Obojí je v pořádku
+- Máte chuť s tím pracovat dál?
 - Co byste dělali jinak, kdybyste začínali znovu?
 <style>
 li { margin-top: 0.5em; margin-bottom: 0.5em; }
