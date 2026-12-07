@@ -1,0 +1,98 @@
+<!doctype html><html lang="cs"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Je kódování mrtvé? Případová studie o prototypování s LLM | Erik Vaněk</title><meta name="description" content="Jak jsem za 30 minut naprototypoval s pomocí LLM hru na třídění karet o zdravotních a sociálních službách."/><meta property="og:type" content="article"/><link rel="alternate" hreflang="cs" href="https://www.erikvanek.com/cs/je-kodovani-mrtve/"/><link rel="alternate" hreflang="en" href="https://www.erikvanek.com/is-coding-dead/"/><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;family=JetBrains+Mono:wght@400&amp;display=swap"/><link rel="stylesheet" href="/css/site.css"/><noscript><style>[data-reveal]:not([data-shown]) { opacity: 1; visibility: visible; transform: none; }</style></noscript></head><body><header class="site-header" data-fade><div class="wrapper"><a class="wordmark" href="/cs/">erikvanek.com</a><div class="header-end"><nav class="site-nav" aria-label="Web"><a href="/cs/texty/" aria-current="page">Texty</a><a href="/cs/profil/">Jak pracuju</a></nav><nav class="lang-switch" aria-label="Jazyk" data-current="cs"><span class="lang-thumb" aria-hidden="true"></span><a href="/is-coding-dead/" hreflang="en" lang="en" data-code="en" data-lang-choice="en" title="English">EN</a><span class="pen" data-code="cs" aria-current="true">CS</span></nav></div></div></header><main id="main"><article class="article wrapper flow"><header class="article-header measure flow"><h1>Je kódování mrtvé? Případová studie o prototypování s LLM</h1><time class="article-date" datetime="2024-07-16">16. července 2024</time><p class="article-lead">Hra využívající card-sorting pro taxonomii veřejných služeb, kterou jsem za 30 minut naprototypoval v rozhovoru s Claudem.</p></header><div class="prose measure flow"><p>Jako service designera, který se dříve živil programováním, mě vždycky lákaly oblasti, kde se design potkává s technologií. Zkusil jsem vytvořit malý boční projekt, na kterém je vidět, jak může AI pomáhat při prototypování.</p>
+<p>Článek popisuje, jak jsem s pomocí AI rychle naprototypoval webovou aplikaci, a přidává postřehy pro designéry, kteří chtějí podobné nástroje používat. Celý proces mi zabral necelých 30 minut. <a href="/playground/mindsort/">Vyzkoušejte si interaktivní demo</a>.</p>
+<figure class="wide">
+  <video controls autoplay muted loop playsinline poster="/img/writing/is-coding-dead/mindsort-poster.jpg" width="1280" height="720">
+    <source src="/img/writing/is-coding-dead/mindsort.mp4" type="video/mp4">
+  </video>
+  <figcaption>Prototyp vzniká prompt po promptu. <a href="/playground/mindsort/">Vyzkoušejte si živou verzi</a>.</figcaption>
+</figure>
+<p>Prompty nechávám v angličtině, v jaké jsem je tehdy napsal.</p>
+<h2>Od dvou registrů ke hře</h2>
+<h3>Krok 1: Sběr dat a první koncept</h3>
+<div class="prompt"><p class="tag">Prompt</p><p>Scrape to the bone two websites I give you as an attachment. One is a registry of social services in my region, the other one is a registry of health services in whole country. I want you to scrape all different types of services those two pillars serve to their clients and customers and then we do something more with it. Display those services you scraped as a comma-separated list of services.</p></div>
+<p>Tímhle promptem projekt odstartoval. AI weby ve skutečnosti scrapovat neumělo, ale z informací, které jsem mu dal, sestavilo ucelený seznam zdravotních a sociálních služeb.</p>
+<p>Do Clauda jsem nahrál obsah dvou webů: <a href="https://prostedoma.jmk.cz/Sluzby/Vyhledavani" target="_blank" rel="noopener">katalog sociálních služeb v mém kraji</a> a <a href="https://nrpzs.uzis.cz/" target="_blank" rel="noopener">Národní registr poskytovatelů zdravotních služeb</a>. Tenhle krok zastoupil sběr dat, který by jinak obnášel skutečný scraping nebo analýzu dat.</p>
+<h3>Krok 2: Zpracování a kategorizace dat</h3>
+<div class="prompt"><p class="tag">Prompt</p><p>Reduce them to some broader categories based on similarity, say 20-30 tops.</p></div>
+<p>AI zhustilo dlouhý seznam do 20 širších kategorií. Odpovídá to fázi analýzy a syntézy v designovém procesu, kdy ze surových a nestrukturovaných dat vytřídíme obecnější kategorie.</p>
+<h3>Krok 3: Návrh rozhraní hry</h3>
+<div class="prompt"><p class="tag">Prompt</p><p>From those categories create an interactive single page website that is an interactive card-sorting game which starts with user seeing all those categories. And then by intuitively combing them they can combine and thus categories of services.</p></div>
+<p>Z tohohle promptu vznikla základní HTML struktura hry na třídění karet, s přetahováním (drag and drop) a vytvářením kategorií. Je na něm vidět, že i složité designové zadání jde předat AI a snadno dostat zpátky funkční kód v podobě webové aplikace.</p>
+<h3>Krok 4: Lepší uživatelský zážitek</h3>
+<div class="prompt"><p class="tag">Prompt</p><p>Add a feature that allows to name each cluster</p></div>
+<p>Nástroj umožnil hráčům pojmenovat kategorie, které vytvoří. Požadavek na přidání funkce se jedním krokem proměnil v novou featuru v aplikaci.</p>
+<h3>Krok 5: Odeslání výsledků</h3>
+<div class="prompt"><p class="tag">Prompt</p><p>Add a feature that allows to send the results of the categorization to an email address</p></div>
+<p>Přibylo tlačítko „Odeslat výsledky“, které posbírá hráčovy kategorie a otevře e-mailového klienta s předvyplněnou zprávou. AI vytvořilo funkci, která sbírá data a umožňuje je nasdílet s výzkumným týmem.</p>
+<h3>Krok 6: Vizuální design a pošťouchnutí</h3>
+<div class="prompt"><p class="tag">Prompt</p><p>Add a visual cue to nudge users to create between 6-8 categories. Use mild tones of pastel colors and add a counter that nudges positively to create more categories if there are less than 6. Be playful in copyrighting and use some sort of gratification pattern when there are 3, 2 and 1 category remaining to 6.</p></div>
+<p>AI přidalo počítadlo kategorií s povzbudivými hláškami a vizuální odezvou, v pastelových barvách. Dá se tedy nasměrovat, aby použilo konkrétní designové vzory a detaily uživatelského zážitku.</p>
+<h3>Krok 7: Mobil</h3>
+<div class="prompt"><p class="tag">Prompt</p><p>Make it mobile friendly</p></div>
+<p>Rozvržení se tím stalo responzivním, takže hra funguje na počítači i na mobilu.</p>
+<h3>Krok 8: Opravy chyb a dotažení</h3>
+<p>Posledních pár výměn opravilo chybu s dvojklikem a doladilo kód. Tohle iterativní upravování odpovídá skutečné vývojářské realitě, kde právě finální dolaďování dělá rozdíl mezi něčím, co je „docela OK“ a něčím, co funguje opravdu kvalitně.</p>
+<h2>Co proces ukázal</h2>
+<ul>
+<li><strong>Rychlé iterace</strong> „díky“ snížení úsilí nutného pro produkci kódu</li>
+<li><strong>LLM jako most mezi designem a vývojem</strong> umožní designérům vytvářet interaktivní prototypy bez nutnosti programování</li>
+<li><strong>AI jako spolupracovník</strong> v průběhu celého procesu nabízí řešení a návrhy na zlepšení</li>
+<li><strong>Lidský dohled</strong> je pořád potřebný pro ověření, že výsledek funguje dle očekávání</li>
+<li><strong>Potenciál k učení:</strong> práce s AI může designérům pomoct pochopit principy a procesy za tvorbou rozhraní či aplikací</li>
+</ul>
+<h2>Úskalí</h2>
+<p>Proces byl velmi efektivní, má ale svá úskalí:</p>
+<ul>
+<li><strong>Psaní promptů</strong> je dovednost, kterou je potřeba cvičit</li>
+<li><strong>Konzistenci</strong> mezi zvlášť vygenerovanými kusy kódu je těžké udržet</li>
+<li><strong>Složité funkce</strong> potřebují podrobnější prompty nebo zásah člověka</li>
+<li><strong>Testování</strong> je nutné, protože vygenerovaný kód může skrývat chyby</li>
+</ul>
+<h2>Závěr</h2>
+<p>Prototypování s pomocí AI je pro service a digitální design velký krok vpřed. Designéři můžou rychle oživit nápady, otestovat koncepty a iterovat.</p>
+<blockquote class="pull"><p>Designové myšlení ani znalost programování AI v tuto chvíli nenahrazuje. Ale pomáhá je posilovat.</p></blockquote>
+<p>Jak se technologie vyvíjí, hranice mezi designem a vývojem se bude dál stírat. Pro service designery je klíčové tyhle nástroje přijmout, a přitom si zachovat kritický pohled a dodržovat kvalitní designové principy.</p>
+<p>Kolegy designéry zvu, ať AI ve svém prototypování vyzkouší. Začněte v malém, buďte zvídaví a nebojte se iterovat a zahazovat. Tak jako běžně při designérské praxi. Jen s jiným nástrojem a dost možná taky s o mnoho rychlejším tempem.</p>
+</div><nav class="article-nav" aria-label="Texty"><a class="article-back" href="/cs/texty/">← Všechny texty</a><a class="article-next" href="/cs/ostrovy-pozitivni-inovace/"><span class="article-next-label">Další:</span> <span class="article-next-title pen">Ostrovy pozitivní inovace</span></a></nav></article></main><div class="bottom-bar" data-reveal="true"><a class="back-link" href="/cs/texty/"><span aria-hidden="true">←</span>Texty</a><button class="menu-button" type="button" popovertarget="site-menu" aria-haspopup="true"><svg viewBox="0 0 18 14" aria-hidden="true"><path d="M1 1H17M1 7H17M1 13H17"></path></svg>Menu</button></div><div class="menu-sheet" id="site-menu" popover="auto"><nav class="menu-links" aria-label="Web"><a href="/cs/">Domů</a><a href="/cs/texty/" aria-current="page">Texty</a><a href="/cs/profil/">Jak pracuju</a></nav><button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="hide"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1L13 13M13 1L1 13"></path></svg>Zavřít</button></div><footer class="site-footer"><div class="wrapper footer-inner"><a class="say-hello" href="mailto:me@erikvanek.com"><svg class="say-hello-tab" viewBox="0 0 168 38" aria-hidden="true" focusable="false"><defs><linearGradient id="say-hello-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color: var(--graphite-shade)"></stop><stop offset="1" style="stop-color: var(--graphite-lift)"></stop></linearGradient></defs><path class="say-hello-fill" d="M0 0.5A16 16 0 0 1 16 16.5V25A13 13 0 0 0 29 38H139A13 13 0 0 0 152 25V16.5A16 16 0 0 1 168 0.5Z"></path><path class="say-hello-edge" d="M0 0.5A16 16 0 0 1 16 16.5V25A13 13 0 0 0 29 37.5H139A13 13 0 0 0 152 25V16.5A16 16 0 0 1 168 0.5"></path></svg><span class="say-hello-label">Ozvěte se</span><span class="say-hello-arrow" aria-hidden="true">↘</span></a><div class="footer-groups"><div class="footer-group"><h2 class="visually-hidden">Kontakt</h2><ul role="list"><li><a href="mailto:me@erikvanek.com">me@erikvanek.com</a></li><li><a href="https://www.linkedin.com/in/erikvanek/">LinkedIn</a></li><li><a href="https://github.com/erikvanek/">GitHub</a></li></ul></div><nav class="footer-group" aria-label="Web"><ul role="list"><li><a href="/cs/texty/" aria-current="page">Texty</a></li><li><a href="/cs/profil/">Jak pracuju</a></li></ul></nav></div><p class="footer-note">Postaveno s <svg class="heart" viewBox="0 0 16 14" role="img" aria-label="láskou"><path d="M8 13.5 1.6 7.3A3.9 3.9 0 0 1 7.2 1.9L8 2.7l.8-.8a3.9 3.9 0 0 1 5.6 5.4Z"></path></svg> a <a href="https://github.com/11ty/eleventy">Eleventy</a></p></div></footer><script>{
+const footer = document.querySelector('.site-footer')
+const tab = footer && footer.querySelector('.say-hello')
+if (tab && 'IntersectionObserver' in window) {
+  tab.setAttribute('data-reveal', '')
+  const seen = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return
+    tab.setAttribute('data-shown', '')
+    seen.disconnect()
+  }, { threshold: 0.6 })
+  seen.observe(footer)
+}
+}</script><script>const nav = document.querySelector('.lang-switch')
+const thumb = nav.querySelector('.lang-thumb')
+for (const link of nav.querySelectorAll('[data-lang-choice]')) {
+  link.addEventListener('click', (event) => {
+    try { localStorage.setItem('lang', link.dataset.langChoice) } catch {}
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || getComputedStyle(thumb).display === 'none') return
+    event.preventDefault()
+    nav.dataset.current = link.dataset.langChoice
+    setTimeout(() => { location.href = link.href }, 220)
+  })
+}
+addEventListener('pageshow', (event) => { if (event.persisted) nav.dataset.current = document.documentElement.lang })</script><script>{
+const CLEARANCE = 60
+const checks = []
+const watch = (el, attr, test) => { if (el) checks.push(() => el.toggleAttribute(attr, test(el.hasAttribute(attr)))) }
+const hello = document.querySelector('.hello-link')
+const articleNav = document.querySelector('.article-nav')
+const readOn = (shown) => scrollY > innerHeight / 3 + (shown ? 0 : CLEARANCE)
+if (hello) watch(document.querySelector('.menu-button[data-reveal]'), 'data-shown', (shown) => readOn(shown) && hello.getBoundingClientRect().bottom + CLEARANCE <= innerHeight)
+if (articleNav) {
+  watch(document.querySelector('.bottom-bar'), 'data-shown', (shown) => readOn(shown) && articleNav.getBoundingClientRect().top > innerHeight + (shown ? 0 : CLEARANCE))
+  watch(document.querySelector('.site-header'), 'data-scrolled', () => scrollY > 0)
+}
+let queued = false
+const run = () => { queued = false; for (const check of checks) check() }
+const queue = () => { if (!queued) { queued = true; requestAnimationFrame(run) } }
+addEventListener('scroll', queue, { passive: true })
+addEventListener('resize', queue)
+run()
+}</script><script src="/js/lightbox.js" data-enlarge="Otevřít ve velkém" data-previous="Předchozí fotka" data-next="Další fotka" data-close="Zavřít" data-position="Fotka {n} z {total}"></script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;17fbb912f698470cb0b944b5d1d6fdf8&quot;}"></script></body></html>
