@@ -924,6 +924,14 @@ figcaption {
   border: var(--line-thin) solid var(--rule);
   border-radius: var(--radius-s);
 }
+/* A video in an aside is a phone recording cropped to the phone, whose frame
+   is its edge; on phones it keeps to a phone's width, so it never fills the screen. */
+.aside video {
+  --aside-video-width: 16rem;
+
+  max-width: var(--aside-video-width);
+  border: 0;
+}
 @media (min-width: 64rem) {
   /* It fills the whole margin: what the column leaves, less a wide gap. */
   .prose > figure.aside {
@@ -933,6 +941,17 @@ figcaption {
   }
   .prose > figure.aside + * {
     --flow-space: 0;
+  }
+  .aside video {
+    max-width: none;
+  }
+  /* Mid-section, between two paragraphs rather than under a heading, it starts
+     a step down, level with the paragraph after it, which keeps its step. */
+  .prose > :not(h2, h3) + figure.aside {
+    margin-top: var(--space-s);
+  }
+  .prose > :not(h2, h3) + figure.aside + * {
+    --flow-space: var(--space-s);
   }
 }
 .prose::after {
