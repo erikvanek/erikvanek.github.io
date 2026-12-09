@@ -1,0 +1,1 @@
+var e=`/decks/ux-tuesday-26/assets/bydlo-codes-mindmap-B0uUFQ1Y.png`;export{e as t};
