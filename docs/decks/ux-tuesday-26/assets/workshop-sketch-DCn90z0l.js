@@ -1,0 +1,1 @@
+var e=`/decks/ux-tuesday-26/assets/workshop-sketch-DkOTAy1b.jpg`;export{e as t};

@@ -1,0 +1,1 @@
+var e=`/decks/ux-tuesday-26/assets/paper-canvas-Cp8Ve3Ri.jpg`;export{e as t};
